@@ -6,7 +6,7 @@
 
 ## Suggesting New Features or Bug Fixes
 
-Before making large PRs, please discuss your proposal on the [GitHub Issues](https://github.com/adhiravishankar/svelte-tables/issues) page.
+Before making large PRs, please discuss your proposal on the [GitHub Issues](https://github.com/MileMemory/svelte-tables/issues) page.
 
 ## Running the project locally
 

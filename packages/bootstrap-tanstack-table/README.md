@@ -55,11 +55,11 @@ library's tokens to Bootstrap's own CSS variables, so the table follows whatever
 
 ## Docs
 
-The documentation site is in [`apps/bootstrap-tanstack-table-docs`](https://github.com/adhiravishankar/svelte-tables/tree/main/apps/bootstrap-tanstack-table-docs),
+The documentation site is in [`apps/bootstrap-tanstack-table-docs`](https://github.com/MileMemory/svelte-tables/tree/main/apps/bootstrap-tanstack-table-docs),
 live at [bootstrap-tanstack-table.pages.dev](https://bootstrap-tanstack-table.pages.dev/), with a
 [Storybook](https://bootstrap-svelte-tanstack-storybook.pages.dev/) alongside it.
 This package is one of six table libraries in the
-[svelte-tables](https://github.com/adhiravishankar/svelte-tables) repository.
+[svelte-tables](https://github.com/MileMemory/svelte-tables) repository.
 
 ## License
 

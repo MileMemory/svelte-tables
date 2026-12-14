@@ -7,19 +7,30 @@ Guidance for AI coding agents working in this repository. Humans should read [RE
 
 An npm-workspaces monorepo of six Svelte 5 data table libraries and their docs sites. Version `4.0.0-alpha`.
 
-| Library (`packages/`) | Table logic | Components | Docs site (`apps/`) |
-| --- | --- | --- | --- |
-| `material-tanstack-table` | TanStack Table V9 | Svelte Material UI | `material-tanstack-table-docs` |
-| `shadcn-tanstack-table` | TanStack Table V9 | shadcn-svelte, bits-ui, Tailwind 4 | `shadcn-tanstack-table-docs` |
-| `bootstrap-tanstack-table` | TanStack Table V9 | Bootstrap 5 (plain markup/classes) | `bootstrap-tanstack-table-docs` |
-| `material-headless-table` | `@humanspeak/svelte-headless-table` | Svelte Material UI | `material-headless-table-docs` |
-| `shadcn-headless-table` | `@humanspeak/svelte-headless-table` | shadcn-svelte, bits-ui, Tailwind 4 | `shadcn-headless-table-docs` |
+| Library (`packages/`)      | Table logic                         | Components                         | Docs site (`apps/`)             |
+| -------------------------- | ----------------------------------- | ---------------------------------- | ------------------------------- |
+| `material-tanstack-table`  | TanStack Table V9                   | Svelte Material UI                 | `material-tanstack-table-docs`  |
+| `shadcn-tanstack-table`    | TanStack Table V9                   | shadcn-svelte, bits-ui, Tailwind 4 | `shadcn-tanstack-table-docs`    |
+| `bootstrap-tanstack-table` | TanStack Table V9                   | Bootstrap 5 (plain markup/classes) | `bootstrap-tanstack-table-docs` |
+| `material-headless-table`  | `@humanspeak/svelte-headless-table` | Svelte Material UI                 | `material-headless-table-docs`  |
+| `shadcn-headless-table`    | `@humanspeak/svelte-headless-table` | shadcn-svelte, bits-ui, Tailwind 4 | `shadcn-headless-table-docs`    |
 | `bootstrap-headless-table` | `@humanspeak/svelte-headless-table` | Bootstrap 5 (plain markup/classes) | `bootstrap-headless-table-docs` |
 
 The TanStack packages are Svelte 5 ports of Material React Table v3 (MIT, Kevin Vandy). Keep API names close to it
 unless the port needs a Svelte idiom (snippets instead of `renderX`, getters instead of changing option values).
 
-Workspace (npm) names equal the folder names, plus a `-docs` suffix for sites.
+Workspace (npm) names are **not** the folder names: `svelte-` is inserted after the flavor, and sites add `-docs`.
+
+| Folder                              | Workspace / npm name              | Component                | Creator                      |
+| ----------------------------------- | --------------------------------- | ------------------------ | ---------------------------- |
+| `packages/material-tanstack-table`  | `material-svelte-tanstack-table`  | `MaterialSvelteTable`    | `createMaterialSvelteTable`  |
+| `packages/shadcn-tanstack-table`    | `shadcn-svelte-tanstack-table`    | `ShadcnSvelteTable`      | `createShadcnSvelteTable`    |
+| `packages/bootstrap-tanstack-table` | `bootstrap-svelte-tanstack-table` | `BootstrapSvelteTable`   | `createBootstrapSvelteTable` |
+| `packages/material-headless-table`  | `material-svelte-headless-table`  | `MaterialHeadlessTable`  |                              |
+| `packages/shadcn-headless-table`    | `shadcn-svelte-headless-table`    | `ShadcnHeadlessTable`    |                              |
+| `packages/bootstrap-headless-table` | `bootstrap-svelte-headless-table` | `BootstrapHeadlessTable` |                              |
+
+Docs sites: `apps/<folder>-docs`, workspace `<npm name>-docs` (for example `bootstrap-svelte-headless-table-docs`).
 
 ## Commands
 
@@ -35,10 +46,12 @@ npm run build -w <workspace>         # build one library or docs site
 npm run test  -w <workspace>         # test one library
 npm run dev   -w <docs-workspace>    # docs site on :3000
 npm run storybook                    # Material TanStack Storybook on :6006
+npm run storybook:shadcn-headless    # also :material-headless, :bootstrap-headless
+npm run build:pages                  # build all six docs sites into _site/ (GitHub Pages layout)
 ```
 
 The root `build`, `dev`, `lib:*`, `docs:*` and `storybook` scripts target only the Material TanStack package. Use
-`-w <workspace>` for the other three.
+`-w <workspace>` (the npm names above) for the other five.
 
 A docs site imports its built library, so build the library before building the docs (`build:cloudflare` does both).
 The Material TanStack docs dev server is the exception and reads `src/lib` directly.
@@ -60,8 +73,8 @@ packages/<name>/
 TanStack packages also have `create<Flavor>SvelteTable.svelte.ts`, `features.ts`, `tableOptions.ts`, `fns/`, `hooks/`.
 Headless packages have `createHeadlessTable.svelte.ts`.
 
-Other places: `scripts/` (publish, GitHub Pages build), `.github/workflows/pages.yml`, per docs site `wrangler.jsonc`
-and `public/_headers`. Docs API reference pages are generated from library types by
+Other places: `scripts/` (`publish.mjs`, `build-pages.mjs`), `.github/ISSUE_TEMPLATE/` (there is no CI workflow), per docs
+site `wrangler.jsonc` and `public/_headers`. Docs API reference pages are generated from library types by
 `apps/material-tanstack-table-docs/scripts/generate-api.mjs`; do not hand edit generated output.
 
 ## Conventions

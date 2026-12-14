@@ -1,9 +1,9 @@
 {
   "name": "shadcn-svelte-headless-table",
-  "version": "0.6.0",
+  "version": "0.9.0",
   "license": "MIT",
   "description": "A shadcn-svelte data table for Svelte 5, built on Svelte Headless Table and Svelte Virtual List.",
-  "author": "Adhi Ravishankar",
+  "author": "MileMemory",
   "keywords": [
     "svelte",
     "svelte5",
@@ -15,12 +15,12 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/adhiravishankar/svelte-tables.git",
+    "url": "git+https://github.com/MileMemory/svelte-tables.git",
     "directory": "packages/shadcn-headless-table"
   },
-  "homepage": "https://github.com/adhiravishankar/svelte-tables/tree/main/packages/shadcn-headless-table",
+  "homepage": "https://github.com/MileMemory/svelte-tables/tree/main/packages/shadcn-headless-table",
   "bugs": {
-    "url": "https://github.com/adhiravishankar/svelte-tables/issues"
+    "url": "https://github.com/MileMemory/svelte-tables/issues"
   },
   "publishConfig": {
     "access": "public"
@@ -69,7 +69,6 @@
   "dependencies": {
     "@humanspeak/svelte-headless-table": "^7.0.1",
     "@humanspeak/svelte-virtual-list": "^0.5.15",
-    "@internationalized/date": "^3.12.4",
     "bits-ui": "^2.20.2",
     "clsx": "^2.1.1",
     "tailwind-merge": "^3.7.0",

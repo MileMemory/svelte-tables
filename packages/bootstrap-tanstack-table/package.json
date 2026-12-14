@@ -1,9 +1,9 @@
 {
   "name": "bootstrap-svelte-tanstack-table",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
   "description": "A fully featured Bootstrap 5 implementation of TanStack Table V9 for Svelte 5, written from the ground up in TypeScript.",
-  "author": "Adhi Ravishankar",
+  "author": "MileMemory",
   "keywords": [
     "svelte",
     "svelte5",
@@ -15,12 +15,12 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/adhiravishankar/svelte-tables.git",
+    "url": "git+https://github.com/MileMemory/svelte-tables.git",
     "directory": "packages/bootstrap-tanstack-table"
   },
-  "homepage": "https://github.com/adhiravishankar/svelte-tables/tree/main/packages/bootstrap-tanstack-table",
+  "homepage": "https://github.com/MileMemory/svelte-tables/tree/main/packages/bootstrap-tanstack-table",
   "bugs": {
-    "url": "https://github.com/adhiravishankar/svelte-tables/issues"
+    "url": "https://github.com/MileMemory/svelte-tables/issues"
   },
   "publishConfig": {
     "access": "public"

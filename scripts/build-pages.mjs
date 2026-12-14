@@ -12,7 +12,7 @@
 // The sites are served from https://<owner>.github.io/<repository>/<site>/, so each one is built with
 // BASE_PATH=/<repository>/<site>. Environment variables:
 //   PAGES_REPO  the repository name, the first part of the path (default: svelte-tables)
-//   SITE_URL    the origin, for canonical links and the sitemap (default: https://adhiravishankar.github.io)
+//   SITE_URL    the origin, for canonical links and the sitemap (default: https://MileMemory.github.io)
 import { spawnSync } from 'node:child_process';
 import { cpSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const repo = process.env.PAGES_REPO ?? 'svelte-tables';
-const siteUrl = process.env.SITE_URL ?? 'https://adhiravishankar.github.io';
+const siteUrl = process.env.SITE_URL ?? 'https://MileMemory.github.io';
 const out = join(root, '_site');
 
 const SITES = [
@@ -143,7 +143,7 @@ writeFileSync(
       <div class="grid">
 ${cards}
       </div>
-      <footer><a href="https://github.com/adhiravishankar/${repo}">Source on GitHub</a></footer>
+      <footer><a href="https://github.com/MileMemory/${repo}">Source on GitHub</a></footer>
     </main>
   </body>
 </html>

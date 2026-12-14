@@ -87,11 +87,11 @@ other highlighting package.
 
 ## Docs
 
-The documentation site is in [`apps/shadcn-tanstack-table-docs`](https://github.com/adhiravishankar/svelte-tables/tree/main/apps/shadcn-tanstack-table-docs),
+The documentation site is in [`apps/shadcn-tanstack-table-docs`](https://github.com/MileMemory/svelte-tables/tree/main/apps/shadcn-tanstack-table-docs),
 live at [shadcn-tanstack-table.pages.dev](https://shadcn-tanstack-table.pages.dev/), with a
 [Storybook](https://shadcn-svelte-tanstack-storybook.pages.dev/) alongside it.
 This package is one of four table libraries in the
-[svelte-tables](https://github.com/adhiravishankar/svelte-tables) repository.
+[svelte-tables](https://github.com/MileMemory/svelte-tables) repository.
 
 ## License
 

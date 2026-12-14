@@ -45,11 +45,11 @@ Add `enableVirtualization height={480}` to render only the rows in view.
 
 ## Docs
 
-The documentation site is in [`apps/bootstrap-headless-table-docs`](https://github.com/adhiravishankar/svelte-tables/tree/main/apps/bootstrap-headless-table-docs),
+The documentation site is in [`apps/bootstrap-headless-table-docs`](https://github.com/MileMemory/svelte-tables/tree/main/apps/bootstrap-headless-table-docs),
 live at [bootstrap-headless-table.pages.dev](https://bootstrap-headless-table.pages.dev/), with a
 [Storybook](https://bootstrap-svelte-headless-storybook.pages.dev/) alongside it.
 This package is one of six table libraries in the
-[svelte-tables](https://github.com/adhiravishankar/svelte-tables) repository.
+[svelte-tables](https://github.com/MileMemory/svelte-tables) repository.
 
 ## License
 

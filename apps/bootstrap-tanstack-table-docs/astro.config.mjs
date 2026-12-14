@@ -31,11 +31,11 @@ export default defineConfig({
       customCss: ['./src/styles/custom.css'],
       editLink: {
         baseUrl:
-          'https://github.com/adhiravishankar/svelte-tables/edit/main/apps/bootstrap-tanstack-table-docs/',
+          'https://github.com/MileMemory/svelte-tables/edit/main/apps/bootstrap-tanstack-table-docs/',
       },
       social: [
         {
-          href: 'https://github.com/adhiravishankar/svelte-tables',
+          href: 'https://github.com/MileMemory/svelte-tables',
           icon: 'github',
           label: 'GitHub',
         },

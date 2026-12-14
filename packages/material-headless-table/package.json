@@ -1,9 +1,9 @@
 {
   "name": "material-svelte-headless-table",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "license": "MIT",
   "description": "A Material Design data table for Svelte 5, built on Svelte Headless Table, Svelte Virtual List and Svelte Material UI.",
-  "author": "Adhi Ravishankar",
+  "author": "MileMemory",
   "keywords": [
     "svelte",
     "svelte5",
@@ -15,12 +15,12 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/adhiravishankar/svelte-tables.git",
+    "url": "git+https://github.com/MileMemory/svelte-tables.git",
     "directory": "packages/material-headless-table"
   },
-  "homepage": "https://github.com/adhiravishankar/svelte-tables/tree/main/packages/material-headless-table",
+  "homepage": "https://github.com/MileMemory/svelte-tables/tree/main/packages/material-headless-table",
   "bugs": {
-    "url": "https://github.com/adhiravishankar/svelte-tables/issues"
+    "url": "https://github.com/MileMemory/svelte-tables/issues"
   },
   "publishConfig": {
     "access": "public"
