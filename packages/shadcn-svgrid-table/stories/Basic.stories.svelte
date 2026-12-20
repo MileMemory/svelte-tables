@@ -18,9 +18,13 @@
 </script>
 
 <Story name="Default">
-  <ShadcnSvGrid {data} {columns} height={420} />
+  <div style="height: 420px">
+    <ShadcnSvGrid {data} {columns} />
+  </div>
 </Story>
 
 <Story name="Empty">
-  <ShadcnSvGrid data={[]} {columns} height={240} />
+  <div style="height: 240px">
+    <ShadcnSvGrid data={[]} {columns} />
+  </div>
 </Story>

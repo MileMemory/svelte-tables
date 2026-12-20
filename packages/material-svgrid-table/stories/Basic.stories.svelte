@@ -18,9 +18,13 @@
 </script>
 
 <Story name="Default">
-  <MaterialSvGrid {data} {columns} height={420} />
+  <div style="height: 420px">
+    <MaterialSvGrid {data} {columns} />
+  </div>
 </Story>
 
 <Story name="Empty">
-  <MaterialSvGrid data={[]} {columns} height={240} />
+  <div style="height: 240px">
+    <MaterialSvGrid data={[]} {columns} />
+  </div>
 </Story>

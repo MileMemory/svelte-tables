@@ -18,5 +18,7 @@
 </script>
 
 <Story name="Grouped by state">
-  <BootstrapSvGrid {data} {columns} groupable groupBy={['state']} height={520} />
+  <div style="height: 520px">
+    <BootstrapSvGrid {data} {columns} groupable groupBy={['state']} />
+  </div>
 </Story>

@@ -14,4 +14,8 @@
   const data = makeData(60);
 </script>
 
-<ShadcnSvGrid {data} {columns} editable height={420} />
+<div style="height: 420px">
+
+  <ShadcnSvGrid {data} {columns} editable />
+
+</div>

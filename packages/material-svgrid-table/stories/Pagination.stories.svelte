@@ -18,5 +18,7 @@
 </script>
 
 <Story name="Paged">
-  <MaterialSvGrid {data} {columns} pageable pageSize={20} height={520} />
+  <div style="height: 520px">
+    <MaterialSvGrid {data} {columns} pageable pageSize={20} />
+  </div>
 </Story>

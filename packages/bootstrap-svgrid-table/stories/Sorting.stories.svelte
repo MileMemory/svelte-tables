@@ -18,5 +18,7 @@
 </script>
 
 <Story name="Sortable">
-  <BootstrapSvGrid {data} {columns} sortable height={420} />
+  <div style="height: 420px">
+    <BootstrapSvGrid {data} {columns} sortable />
+  </div>
 </Story>

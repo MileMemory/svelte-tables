@@ -14,4 +14,8 @@
   const data = makeData(60);
 </script>
 
-<ShadcnSvGrid {data} {columns} pageable pageSize={15} height={520} />
+<div style="height: 520px">
+
+  <ShadcnSvGrid {data} {columns} pageable pageSize={15} />
+
+</div>

@@ -14,4 +14,8 @@
   const data = makeData(10000);
 </script>
 
-<MaterialSvGrid {data} {columns} sortable filterable height={480} />
+<div style="height: 480px">
+
+  <MaterialSvGrid {data} {columns} sortable filterable />
+
+</div>

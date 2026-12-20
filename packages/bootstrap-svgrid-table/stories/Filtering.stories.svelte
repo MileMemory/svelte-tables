@@ -18,9 +18,13 @@
 </script>
 
 <Story name="Filterable">
-  <BootstrapSvGrid {data} {columns} filterable height={420} />
+  <div style="height: 420px">
+    <BootstrapSvGrid {data} {columns} filterable />
+  </div>
 </Story>
 
 <Story name="Sortable and filterable">
-  <BootstrapSvGrid {data} {columns} sortable filterable height={420} />
+  <div style="height: 420px">
+    <BootstrapSvGrid {data} {columns} sortable filterable />
+  </div>
 </Story>

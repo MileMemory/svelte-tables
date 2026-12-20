@@ -18,5 +18,7 @@
 </script>
 
 <Story name="Editable">
-  <MaterialSvGrid {data} {columns} editable height={420} />
+  <div style="height: 420px">
+    <MaterialSvGrid {data} {columns} editable />
+  </div>
 </Story>

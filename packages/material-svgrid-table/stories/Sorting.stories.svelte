@@ -18,5 +18,7 @@
 </script>
 
 <Story name="Sortable">
-  <MaterialSvGrid {data} {columns} sortable height={420} />
+  <div style="height: 420px">
+    <MaterialSvGrid {data} {columns} sortable />
+  </div>
 </Story>

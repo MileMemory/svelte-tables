@@ -18,5 +18,7 @@
 </script>
 
 <Story name="Editable">
-  <BootstrapSvGrid {data} {columns} editable height={420} />
+  <div style="height: 420px">
+    <BootstrapSvGrid {data} {columns} editable />
+  </div>
 </Story>

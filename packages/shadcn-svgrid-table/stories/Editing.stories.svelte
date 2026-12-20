@@ -18,5 +18,7 @@
 </script>
 
 <Story name="Editable">
-  <ShadcnSvGrid {data} {columns} editable height={420} />
+  <div style="height: 420px">
+    <ShadcnSvGrid {data} {columns} editable />
+  </div>
 </Story>

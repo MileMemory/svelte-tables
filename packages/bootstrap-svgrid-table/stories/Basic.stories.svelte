@@ -18,9 +18,13 @@
 </script>
 
 <Story name="Default">
-  <BootstrapSvGrid {data} {columns} height={420} />
+  <div style="height: 420px">
+    <BootstrapSvGrid {data} {columns} />
+  </div>
 </Story>
 
 <Story name="Empty">
-  <BootstrapSvGrid data={[]} {columns} height={240} />
+  <div style="height: 240px">
+    <BootstrapSvGrid data={[]} {columns} />
+  </div>
 </Story>

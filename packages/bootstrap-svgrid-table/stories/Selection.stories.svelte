@@ -18,9 +18,13 @@
 </script>
 
 <Story name="Cells and rows">
-  <BootstrapSvGrid {data} {columns} selectionMode="both" height={420} />
+  <div style="height: 420px">
+    <BootstrapSvGrid {data} {columns} selectionMode="both" />
+  </div>
 </Story>
 
 <Story name="Rows only">
-  <BootstrapSvGrid {data} {columns} selectionMode="row" height={420} />
+  <div style="height: 420px">
+    <BootstrapSvGrid {data} {columns} selectionMode="row" />
+  </div>
 </Story>
