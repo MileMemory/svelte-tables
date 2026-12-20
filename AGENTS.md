@@ -5,7 +5,8 @@ Guidance for AI coding agents working in this repository. Humans should read [RE
 
 ## What this repo is
 
-An npm-workspaces monorepo of six Svelte 5 data table libraries and their docs sites. Version `4.0.0-alpha`.
+An npm-workspaces monorepo of nine Svelte 5 data table libraries (six TanStack/headless, three SvGrid wrappers) and their
+docs sites.
 
 | Library (`packages/`)      | Table logic                         | Components                         | Docs site (`apps/`)             |
 | -------------------------- | ----------------------------------- | ---------------------------------- | ------------------------------- |
@@ -52,7 +53,7 @@ npm run test  -w <workspace>         # test one library
 npm run dev   -w <docs-workspace>    # docs site on :3000
 npm run storybook                    # Material TanStack Storybook on :6006
 npm run storybook:shadcn-headless    # also :material-headless, :bootstrap-headless
-npm run build:pages                  # build all six docs sites into _site/ (GitHub Pages layout)
+npm run build:pages                  # build all nine docs sites into _site/ (GitHub Pages layout)
 ```
 
 The root `build`, `dev`, `lib:*`, `docs:*` and `storybook` scripts target only the Material TanStack package. Use

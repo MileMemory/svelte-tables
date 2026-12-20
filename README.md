@@ -17,7 +17,7 @@ by Kevin Vandy, which they are based on (MIT licensed). The headless packages ar
 [`@humanspeak/svelte-virtual-list`](https://virtuallist.svelte.page) when virtualized. The SvGrid packages are thin themed
 wrappers over [`@svgrid/grid`](https://svgrid.com): the grid engine is SvGrid's, and the package supplies the theme.
 
-> **Status:** `4.0.0-alpha`. The TanStack packages match Material React Table v3 apart from the exceptions listed in
+> **Status:** alpha. The TanStack packages match Material React Table v3 apart from the exceptions listed in
 > [Migrating from React](apps/material-tanstack-table-docs/src/content/docs/getting-started/migrating-from-react.mdx).
 
 ## Packages and docs
@@ -273,8 +273,9 @@ npm run build -w shadcn-svelte-headless-table-docs   # build a docs site (build 
 ```
 
 The workspace names are `material-svelte-tanstack-table`, `shadcn-svelte-tanstack-table`, `bootstrap-svelte-tanstack-table`,
-`material-svelte-headless-table`, `shadcn-svelte-headless-table` and `bootstrap-svelte-headless-table`, `material-svelte-svgrid-table`, `shadcn-svelte-svgrid-table` and
-`bootstrap-svelte-svgrid-table`, each with a `-docs` site (for example `bootstrap-svelte-headless-table-docs`). They are the npm package names, not the folder names.
+`material-svelte-headless-table`, `shadcn-svelte-headless-table`, `bootstrap-svelte-headless-table`,
+`material-svelte-svgrid-table`, `shadcn-svelte-svgrid-table` and `bootstrap-svelte-svgrid-table`, each with a `-docs` site
+(for example `bootstrap-svelte-headless-table-docs`). They are the npm package names, not the folder names.
 
 ## Publish to npm
 

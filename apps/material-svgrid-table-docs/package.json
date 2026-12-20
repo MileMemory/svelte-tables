@@ -21,7 +21,7 @@
     "@faker-js/faker": "^10.6.0",
     "astro": "^7.4.2",
     "material-svelte-svgrid-table": "*",
-    "svelte": "^5.57.3",
+    "svelte": "^5.60.2",
     "typescript": "^6.0.3"
   },
   "engines": {
