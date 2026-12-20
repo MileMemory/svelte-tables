@@ -30,9 +30,11 @@ Workspace (npm) names are **not** the folder names: `svelte-` is inserted after 
 | `packages/material-headless-table`  | `material-svelte-headless-table`  | `MaterialHeadlessTable`  |                              |
 | `packages/shadcn-headless-table`    | `shadcn-svelte-headless-table`    | `ShadcnHeadlessTable`    |                              |
 | `packages/bootstrap-headless-table` | `bootstrap-svelte-headless-table` | `BootstrapHeadlessTable` |                              |
+| `packages/material-svgrid-table`    | `material-svelte-svgrid-table`    | `MaterialSvGrid`         |                              |
+| `packages/shadcn-svgrid-table`      | `shadcn-svelte-svgrid-table`      | `ShadcnSvGrid`           |                              |
+| `packages/bootstrap-svgrid-table`   | `bootstrap-svelte-svgrid-table`   | `BootstrapSvGrid`        |                              |
 
-Three more packages, `material-svgrid-table`, `shadcn-svgrid-table` and `bootstrap-svgrid-table` (npm `<flavor>-svelte-svgrid-table`,
-components `MaterialSvGrid`, `ShadcnSvGrid`, `BootstrapSvGrid`), are thin themed wrappers over `@svgrid/grid`. Theming there is
+The three `*-svgrid-table` packages are thin themed wrappers over `@svgrid/grid`. Theming there is
 SvGrid's own `--sg-*` tokens via `@svgrid/grid/themes/<flavor>.css`. `@svgrid/grid` is pinned to a version that passes
 `min-release-age` in `.npmrc`.
 
@@ -52,12 +54,14 @@ npm run build -w <workspace>         # build one library or docs site
 npm run test  -w <workspace>         # test one library
 npm run dev   -w <docs-workspace>    # docs site on :3000
 npm run storybook                    # Material TanStack Storybook on :6006
-npm run storybook:shadcn-headless    # also :material-headless, :bootstrap-headless
+npm run storybook:shadcn-headless    # also :material-headless, :bootstrap-headless, :material-svgrid, :shadcn-svgrid, :bootstrap-svgrid
+npm run version:all -- patch --dry-run   # preview a version bump (maintainer only)
+npm run publish:dry                  # publish everything except the upload (maintainer only)
 npm run build:pages                  # build all nine docs sites into _site/ (GitHub Pages layout)
 ```
 
 The root `build`, `dev`, `lib:*`, `docs:*` and `storybook` scripts target only the Material TanStack package. Use
-`-w <workspace>` (the npm names above) for the other five.
+`-w <workspace>` (the npm names above) for the other eight.
 
 A docs site imports its built library, so build the library before building the docs (`build:cloudflare` does both).
 The Material TanStack docs dev server is the exception and reads `src/lib` directly.
@@ -79,7 +83,9 @@ packages/<name>/
 TanStack packages also have `create<Flavor>SvelteTable.svelte.ts`, `features.ts`, `tableOptions.ts`, `fns/`, `hooks/`.
 Headless packages have `createHeadlessTable.svelte.ts`.
 
-Other places: `scripts/` (`version.mjs`, `publish.mjs`, `build-pages.mjs`), `.github/ISSUE_TEMPLATE/` (there is no CI workflow), per docs
+Other places: `scripts/` (`version.mjs`, `publish.mjs`, `build-pages.mjs`; the first two find the libraries from the workspaces globs in
+`scripts/lib/libraries.mjs`, so a new package needs no edit, while `build-pages.mjs` keeps its own list of docs sites),
+`.github/ISSUE_TEMPLATE/` (there is no CI workflow), per docs
 site `wrangler.jsonc` and `public/_headers`. Docs API reference pages are generated from library types by
 `apps/material-tanstack-table-docs/scripts/generate-api.mjs`; do not hand edit generated output.
 

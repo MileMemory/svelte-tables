@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Logs in to npm if needed, then builds, tests and publishes the nine libraries.
+// Logs in to npm if needed, then builds, tests and publishes every library in packages/.
 //
 //   npm run publish:all                      publish every library
 //   npm run publish:all -- --dry-run         do everything except upload
@@ -10,23 +10,12 @@
 //
 // A version that is already on npm is skipped, so the script can be re-run.
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = dirname(dirname(fileURLToPath(import.meta.url)));
+import { findLibraries } from './lib/libraries.mjs';
 
-const LIBRARIES = [
-  'material-tanstack-table',
-  'shadcn-tanstack-table',
-  'bootstrap-tanstack-table',
-  'material-headless-table',
-  'shadcn-headless-table',
-  'bootstrap-headless-table',
-  'material-svgrid-table',
-  'shadcn-svgrid-table',
-  'bootstrap-svgrid-table',
-];
+const root = dirname(dirname(fileURLToPath(import.meta.url)));
 
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
@@ -43,12 +32,8 @@ const wanted = args.filter(
     !arg.startsWith('--') && !['--otp', '--tag'].includes(args[index - 1]),
 );
 
-const libraries = LIBRARIES.map((folder) => {
-  const pkg = JSON.parse(
-    readFileSync(join(root, 'packages', folder, 'package.json'), 'utf8'),
-  );
-  return { folder, name: pkg.name, version: pkg.version };
-}).filter(
+const ALL = findLibraries(root);
+const libraries = ALL.filter(
   (library) =>
     wanted.length === 0 ||
     wanted.includes(library.name) ||
@@ -57,7 +42,7 @@ const libraries = LIBRARIES.map((folder) => {
 
 if (libraries.length === 0) {
   console.error(
-    `No library matches ${wanted.join(', ')}. Choose from: ${LIBRARIES.join(', ')}`,
+    `No library matches ${wanted.join(', ')}. Choose from: ${ALL.map((library) => library.folder).join(', ')}`,
   );
   process.exit(1);
 }

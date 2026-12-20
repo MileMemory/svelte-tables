@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Sets or bumps the version of the nine libraries (the docs sites are private and keep their own version).
+// Sets or bumps the version of every library in packages/ (the private docs sites keep their own version).
 //
 //   npm run version:all -- patch                   0.7.0 -> 0.7.1 in every library
 //   npm run version:all -- minor | major           bump every library separately
@@ -14,19 +14,9 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = dirname(dirname(fileURLToPath(import.meta.url)));
+import { findLibraries } from './lib/libraries.mjs';
 
-const LIBRARIES = [
-  'material-tanstack-table',
-  'shadcn-tanstack-table',
-  'bootstrap-tanstack-table',
-  'material-headless-table',
-  'shadcn-headless-table',
-  'bootstrap-headless-table',
-  'material-svgrid-table',
-  'shadcn-svgrid-table',
-  'bootstrap-svgrid-table',
-];
+const root = dirname(dirname(fileURLToPath(import.meta.url)));
 
 const SEMVER = /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$/;
 
@@ -63,12 +53,12 @@ const bump = (version, kind) => {
   return `${major}.${minor}.${patch}`;
 };
 
-const libraries = LIBRARIES.map((folder) => {
-  const file = join(root, 'packages', folder, 'package.json');
-  const text = readFileSync(file, 'utf8');
-  const pkg = JSON.parse(text);
-  return { folder, file, text, name: pkg.name, current: pkg.version };
-}).filter(
+const ALL = findLibraries(root).map((library) => ({
+  ...library,
+  text: readFileSync(library.file, 'utf8'),
+  current: library.version,
+}));
+const libraries = ALL.filter(
   (library) =>
     wanted.length === 0 ||
     wanted.includes(library.name) ||
@@ -76,7 +66,9 @@ const libraries = LIBRARIES.map((folder) => {
 );
 
 if (libraries.length === 0) {
-  fail(`No library matches ${wanted.join(', ')}. Choose from: ${LIBRARIES.join(', ')}`);
+  fail(
+    `No library matches ${wanted.join(', ')}. Choose from: ${ALL.map((library) => library.folder).join(', ')}`,
+  );
 }
 
 const lockFile = join(root, 'package-lock.json');
@@ -89,12 +81,17 @@ for (const library of libraries) {
   library.text = library.text.replace(versionLine, `$1${library.next}$2`);
   const entry = lock.packages?.[`packages/${library.folder}`];
   if (entry) entry.version = library.next;
-  else console.warn(`package-lock.json has no entry for packages/${library.folder}.`);
+  else
+    console.warn(
+      `package-lock.json has no entry for packages/${library.folder}.`,
+    );
 }
 
 const width = Math.max(...libraries.map((library) => library.name.length));
 for (const library of libraries) {
-  console.log(`${library.name.padEnd(width)}  ${library.current} -> ${library.next}`);
+  console.log(
+    `${library.name.padEnd(width)}  ${library.current} -> ${library.next}`,
+  );
 }
 
 if (dryRun) {

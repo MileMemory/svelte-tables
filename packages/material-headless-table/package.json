@@ -1,6 +1,6 @@
 {
   "name": "material-svelte-headless-table",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "license": "MIT",
   "description": "A Material Design data table for Svelte 5, built on Svelte Headless Table, Svelte Virtual List and Svelte Material UI.",
   "author": "MileMemory",

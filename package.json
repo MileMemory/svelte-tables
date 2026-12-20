@@ -30,7 +30,7 @@
     "format:check": "vp fmt --check",
     "version:all": "node scripts/version.mjs",
     "publish:all": "node scripts/publish.mjs",
-    "publish:dry": "node scripts/publish.mjs --dry",
+    "publish:dry": "node scripts/publish.mjs --dry-run",
     "build:pages": "node scripts/build-pages.mjs"
   },
   "devDependencies": {

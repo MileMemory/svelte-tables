@@ -280,7 +280,8 @@ The workspace names are `material-svelte-tanstack-table`, `shadcn-svelte-tanstac
 ## Publish to npm
 
 Set the versions first. `version:all` bumps (or sets) the version of every library, and updates `package-lock.json` to
-match. Each library keeps its own number, so a bump keyword applies to each one separately:
+match. It covers every non-private package under `packages/`, found from the workspaces globs, so a new library is
+picked up without editing the script. Each library keeps its own number, so a bump keyword applies to each one separately:
 
 ```bash
 npm run version:all -- patch                          # also minor, major
@@ -289,12 +290,12 @@ npm run version:all -- patch shadcn-svelte-headless-table   # only some (package
 npm run version:all -- minor --dry-run                # show the changes without writing
 ```
 
-One script logs in (runs `npm login` if you are not), builds, runs `svelte-check` and the tests, then publishes all
-nine libraries. Versions that are already on npm are skipped.
+One script logs in (runs `npm login` if you are not), builds, runs `svelte-check` and the tests, then publishes every
+library. Versions that are already on npm are skipped.
 
 ```bash
-npm run publish:all -- --dry-run          # everything except the upload
-npm run publish:all                       # publish all nine
+npm run publish:all -- --dry-run          # everything except the upload (shortcut: npm run publish:dry)
+npm run publish:all                       # publish every library
 npm run publish:all -- shadcn-svelte-headless-table   # only some (package name or folder)
 npm run publish:all -- --otp 123456       # one-time password, if you use 2FA
 npm run publish:all -- --tag next         # publish under a dist-tag
@@ -322,7 +323,7 @@ https://<owner>.github.io/svelte-tables/bootstrap-svgrid/
 
 Each site is built with `BASE_PATH=/<repository>/<site>` (absolute links in the docs get that prefix). Set `PAGES_REPO`
 if the repository is not called `svelte-tables`, and `SITE_URL` for a custom domain. There is no workflow file in the
-repository yet; add one that runs `npm ci && npm run build:pages` and uploads `_site/` if you want deploys on push.
+repository yet; add one that runs `npm ci && npm run build:pages` and uploads `_site/` if you want deploys on push. To add a site, add it to the list in `scripts/build-pages.mjs`.
 
 ## Deploy the docs to Cloudflare Pages
 
