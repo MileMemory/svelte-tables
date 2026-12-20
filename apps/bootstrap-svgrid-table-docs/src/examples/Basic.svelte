@@ -14,4 +14,8 @@
   const data = makeData(60);
 </script>
 
-<BootstrapSvGrid {data} {columns} height={420} />
+<div style="height: 420px">
+
+  <BootstrapSvGrid {data} {columns} />
+
+</div>

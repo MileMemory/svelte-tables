@@ -17,6 +17,8 @@
   const data = makeData(10_000);
 </script>
 
-<Story name="10,000 rows">
-  <ShadcnSvGrid {data} {columns} sortable filterable height={480} />
+<Story name="Ten thousand rows">
+  <div style="height: 480px">
+    <ShadcnSvGrid {data} {columns} sortable filterable />
+  </div>
 </Story>

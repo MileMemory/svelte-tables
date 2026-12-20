@@ -18,5 +18,7 @@
 </script>
 
 <Story name="Sortable">
-  <ShadcnSvGrid {data} {columns} sortable height={420} />
+  <div style="height: 420px">
+    <ShadcnSvGrid {data} {columns} sortable />
+  </div>
 </Story>

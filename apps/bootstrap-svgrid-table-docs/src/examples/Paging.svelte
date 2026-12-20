@@ -14,4 +14,8 @@
   const data = makeData(60);
 </script>
 
-<BootstrapSvGrid {data} {columns} pageable pageSize={15} height={520} />
+<div style="height: 520px">
+
+  <BootstrapSvGrid {data} {columns} pageable pageSize={15} />
+
+</div>
