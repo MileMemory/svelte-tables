@@ -14,4 +14,8 @@
   const data = makeData(60);
 </script>
 
-<MaterialSvGrid {data} {columns} pageable pageSize={15} height={520} />
+<div style="height: 520px">
+
+  <MaterialSvGrid {data} {columns} pageable pageSize={15} />
+
+</div>

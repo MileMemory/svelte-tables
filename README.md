@@ -31,6 +31,9 @@ Each library has a documentation site (Astro + Starlight, with live Svelte examp
 | [`packages/shadcn-headless-table`](packages/shadcn-headless-table), with Storybook and tests | [`apps/shadcn-headless-table-docs`](apps/shadcn-headless-table-docs) · [Live docs](https://shadcn-headless-table.pages.dev/) | [Storybook](https://shadcn-svelte-headless-storybook.pages.dev/) |
 | [`packages/bootstrap-tanstack-table`](packages/bootstrap-tanstack-table), with Storybook and tests | [`apps/bootstrap-tanstack-table-docs`](apps/bootstrap-tanstack-table-docs) · [Live docs](https://bootstrap-tanstack-table.pages.dev/) | [Storybook](https://bootstrap-svelte-tanstack-storybook.pages.dev/) |
 | [`packages/bootstrap-headless-table`](packages/bootstrap-headless-table), with Storybook and tests | [`apps/bootstrap-headless-table-docs`](apps/bootstrap-headless-table-docs) · [Live docs](https://bootstrap-headless-table.pages.dev/) | [Storybook](https://bootstrap-svelte-headless-storybook.pages.dev/) |
+| [`packages/material-svgrid-table`](packages/material-svgrid-table), a themed wrapper over [`@svgrid/grid`](https://svgrid.com), with Storybook and tests | [`apps/material-svgrid-table-docs`](apps/material-svgrid-table-docs) | `npm run storybook:material-svgrid` |
+| [`packages/shadcn-svgrid-table`](packages/shadcn-svgrid-table), a themed wrapper over [`@svgrid/grid`](https://svgrid.com), with Storybook and tests | [`apps/shadcn-svgrid-table-docs`](apps/shadcn-svgrid-table-docs) | `npm run storybook:shadcn-svgrid` |
+| [`packages/bootstrap-svgrid-table`](packages/bootstrap-svgrid-table), a themed wrapper over [`@svgrid/grid`](https://svgrid.com), with Storybook and tests | [`apps/bootstrap-svgrid-table-docs`](apps/bootstrap-svgrid-table-docs) | `npm run storybook:bootstrap-svgrid` |
 
 ## Which one?
 

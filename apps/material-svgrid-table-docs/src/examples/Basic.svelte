@@ -14,4 +14,8 @@
   const data = makeData(60);
 </script>
 
-<MaterialSvGrid {data} {columns} height={420} />
+<div style="height: 420px">
+
+  <MaterialSvGrid {data} {columns} />
+
+</div>

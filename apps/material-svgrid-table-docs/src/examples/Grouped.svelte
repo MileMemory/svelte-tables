@@ -14,4 +14,8 @@
   const data = makeData(60);
 </script>
 
-<MaterialSvGrid {data} {columns} groupable groupBy={['state']} height={520} />
+<div style="height: 520px">
+
+  <MaterialSvGrid {data} {columns} groupable groupBy={['state']} />
+
+</div>
