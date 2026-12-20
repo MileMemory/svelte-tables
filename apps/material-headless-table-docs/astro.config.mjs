@@ -9,7 +9,9 @@ import rehypeBase from '../../scripts/rehype-base.mjs';
 // what consumers get (its exports, types and `styles.css`).
 const useLibrarySource = process.argv.includes('dev');
 const lib = (path) =>
-  fileURLToPath(new URL(`../../packages/material-headless-table/${path}`, import.meta.url));
+  fileURLToPath(
+    new URL(`../../packages/material-headless-table/${path}`, import.meta.url),
+  );
 
 export default defineConfig({
   // Set SITE_URL when deploying; it enables the sitemap and canonical URLs.
@@ -61,7 +63,13 @@ export default defineConfig({
     // for the prerender.
     environments: {
       prerender: {
-        resolve: { noExternal: [/^@smui\//, /^@humanspeak\//, 'material-svelte-headless-table'] },
+        resolve: {
+          noExternal: [
+            /^@smui\//,
+            /^@humanspeak\//,
+            'material-svelte-headless-table',
+          ],
+        },
       },
     },
     resolve: useLibrarySource

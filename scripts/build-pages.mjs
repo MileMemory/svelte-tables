@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds the six docs sites for GitHub Pages and puts them in one folder:
+// Builds the nine docs sites for GitHub Pages and puts them in one folder:
 //
 //   _site/index.html                  a landing page that links to the sites
 //   _site/material-tanstack/          each site, built with its own base path
@@ -8,6 +8,9 @@
 //   _site/material-headless/
 //   _site/shadcn-headless/
 //   _site/bootstrap-headless/
+//   _site/material-svgrid/
+//   _site/shadcn-svgrid/
+//   _site/bootstrap-svgrid/
 //
 // The sites are served from https://<owner>.github.io/<repository>/<site>/, so each one is built with
 // BASE_PATH=/<repository>/<site>. Environment variables:
@@ -72,6 +75,30 @@ const SITES = [
     lib: 'bootstrap-svelte-headless-table',
     folder: 'bootstrap-headless-table-docs',
   },
+  {
+    slug: 'material-svgrid',
+    title: 'Material SvGrid',
+    text: 'Svelte Material UI look on the SvGrid data grid. Virtual scrolling and inline editing.',
+    docs: 'material-svelte-svgrid-table-docs',
+    lib: 'material-svelte-svgrid-table',
+    folder: 'material-svgrid-table-docs',
+  },
+  {
+    slug: 'shadcn-svgrid',
+    title: 'shadcn SvGrid',
+    text: 'shadcn/ui look on the SvGrid data grid. Virtual scrolling and inline editing.',
+    docs: 'shadcn-svelte-svgrid-table-docs',
+    lib: 'shadcn-svelte-svgrid-table',
+    folder: 'shadcn-svgrid-table-docs',
+  },
+  {
+    slug: 'bootstrap-svgrid',
+    title: 'Bootstrap SvGrid',
+    text: 'Bootstrap 5 look on the SvGrid data grid. Virtual scrolling and inline editing.',
+    docs: 'bootstrap-svelte-svgrid-table-docs',
+    lib: 'bootstrap-svelte-svgrid-table',
+    folder: 'bootstrap-svgrid-table-docs',
+  },
 ];
 
 const run = (command, env = {}) => {
@@ -119,7 +146,7 @@ writeFileSync(
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Svelte Tables</title>
-    <meta name="description" content="Data tables for Svelte 5 in six flavors." />
+    <meta name="description" content="Data tables for Svelte 5 in nine flavors." />
     <style>
       :root { color-scheme: light dark; --bg: #fff; --fg: #1a1a1a; --muted: #666; --border: #ddd; --accent: #3b6df0; }
       @media (prefers-color-scheme: dark) { :root { --bg: #111; --fg: #eee; --muted: #aaa; --border: #333; --accent: #7ea2ff; } }

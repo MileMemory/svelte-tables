@@ -24,6 +24,9 @@
   },
   "include": [
     "src/**/*.ts",
-    "src/**/*.svelte"
+    "src/**/*.svelte",
+    "stories/**/*.ts",
+    "stories/**/*.svelte",
+    ".storybook/**/*.ts"
   ]
 }

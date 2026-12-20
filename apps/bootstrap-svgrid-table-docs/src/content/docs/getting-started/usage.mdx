@@ -1,0 +1,24 @@
+---
+title: Usage
+description: Render a grid from two arrays.
+---
+
+```svelte
+<script lang="ts">
+  import { BootstrapSvGrid, type GridColumns } from 'bootstrap-svelte-svgrid-table';
+
+  type Person = { name: string; age: number };
+
+  const data: Person[] = [{ name: 'Ada', age: 36 }];
+  const columns: GridColumns<Person> = [
+    { field: 'name', header: 'Name' },
+    { field: 'age', header: 'Age' },
+  ];
+</script>
+
+<BootstrapSvGrid {data} {columns} sortable filterable />
+```
+
+Columns are `{ field, header }`. Features are off until their prop is set: `sortable`, `filterable`, `editable`,
+`groupable`, `pageable`. Props are callbacks (`onCellClick`), not events. See the
+[SvGrid documentation](https://svgrid.com/docs/) for every prop.

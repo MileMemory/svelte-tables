@@ -1,0 +1,16 @@
+/*
+ * The library's stylesheet loads the shadcn/ui theme for SvGrid, which sets the grid's
+ * `--sg-*` tokens (including a `:root[data-theme='dark']` palette that follows Starlight's theme switch).
+ */
+@import 'shadcn-svelte-svgrid-table/styles.css';
+
+.example {
+  margin: 1.5rem 0;
+}
+.example :where(table) {
+  display: table;
+  margin: 0;
+}
+.example-source {
+  margin-top: 0.5rem;
+}

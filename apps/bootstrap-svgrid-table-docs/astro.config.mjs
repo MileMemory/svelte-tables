@@ -24,7 +24,8 @@ export default defineConfig({
     svelte(),
     starlight({
       title: 'Bootstrap SvGrid',
-      description: 'A Bootstrap 5 themed data grid for Svelte 5, built on @svgrid/grid.',
+      description:
+        'A Bootstrap 5 themed data grid for Svelte 5, built on @svgrid/grid.',
       customCss: ['./src/styles/custom.css'],
       editLink: {
         baseUrl:

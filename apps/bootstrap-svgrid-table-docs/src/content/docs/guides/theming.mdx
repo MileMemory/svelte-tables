@@ -1,0 +1,18 @@
+---
+title: Theming
+description: Restyle the grid with --sg-* CSS variables.
+---
+
+The bootstrap theme sets SvGrid's `--sg-*` custom properties on `:root`, with a dark palette under
+`:root[data-theme='dark']`. Override any of them after the import:
+
+```css
+@import 'bootstrap-svelte-svgrid-table/styles.css';
+
+:root {
+  --sg-accent: #0d9488;
+  --sg-radius: 4px;
+}
+```
+
+SvGrid ships other themes too (`@svgrid/grid/themes/*.css`); import one of those instead to switch the look.

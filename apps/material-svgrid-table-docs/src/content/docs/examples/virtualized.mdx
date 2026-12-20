@@ -1,0 +1,18 @@
+---
+title: 'Virtualized'
+description: '10,000 rows stay smooth.'
+sidebar:
+  order: 6
+---
+
+import Example from '../../../components/Example.astro';
+import ExampleSource from '../../../components/ExampleSource.astro';
+import Virtualized from '../../../examples/Virtualized.svelte';
+
+Only the rows in view are rendered.
+
+<Example>
+  <Virtualized client:load />
+</Example>
+
+<ExampleSource name="Virtualized" />

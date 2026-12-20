@@ -8,7 +8,10 @@ describe('ShadcnSvGrid', () => {
     document.body.appendChild(target);
     const app = mount(ShadcnSvGrid, {
       target,
-      props: { data: [{ name: 'Ada' }], columns: [{ field: 'name', header: 'Name' }] },
+      props: {
+        data: [{ name: 'Ada' }],
+        columns: [{ field: 'name', header: 'Name' }],
+      },
     });
     expect(target.textContent).toContain('Name');
     unmount(app);

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Logs in to npm if needed, then builds, tests and publishes the six libraries.
+// Logs in to npm if needed, then builds, tests and publishes the nine libraries.
 //
 //   npm run publish:all                      publish every library
 //   npm run publish:all -- --dry-run         do everything except upload
@@ -23,6 +23,9 @@ const LIBRARIES = [
   'material-headless-table',
   'shadcn-headless-table',
   'bootstrap-headless-table',
+  'material-svgrid-table',
+  'shadcn-svgrid-table',
+  'bootstrap-svgrid-table',
 ];
 
 const args = process.argv.slice(2);

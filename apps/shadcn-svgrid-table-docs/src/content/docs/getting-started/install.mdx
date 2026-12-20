@@ -1,0 +1,43 @@
+---
+title: Install
+description: Install Shadcn SvGrid and load its theme.
+---
+
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Shadcn SvGrid needs **Svelte 5**. `@svgrid/grid` is installed with it.
+
+<Steps>
+
+1. Install the package.
+
+   <Tabs syncKey="pm">
+     <TabItem label="npm">
+       ```sh
+       npm install shadcn-svelte-svgrid-table
+       ```
+     </TabItem>
+     <TabItem label="pnpm">
+       ```sh
+       pnpm add shadcn-svelte-svgrid-table
+       ```
+     </TabItem>
+     <TabItem label="yarn">
+       ```sh
+       yarn add shadcn-svelte-svgrid-table
+       ```
+     </TabItem>
+   </Tabs>
+
+2. Importing the package already loads the shadcn theme. To load it from CSS instead:
+
+   ```css
+   @import 'shadcn-svelte-svgrid-table/styles.css';
+   ```
+
+</Steps>
+
+## SvelteKit and Astro
+
+The package ships `.svelte` files, so a bundler that understands Svelte is needed. In Astro, render the grid in an
+island with a client directive (this site uses `client:load`).

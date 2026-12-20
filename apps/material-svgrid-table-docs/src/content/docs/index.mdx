@@ -1,0 +1,37 @@
+---
+title: Material SvGrid
+description: A Material Design themed data grid for Svelte 5, built on @svgrid/grid.
+template: splash
+hero:
+  tagline: A Material Design themed data grid for Svelte 5, built on @svgrid/grid. Virtual scrolling, Excel-style filtering, inline editing, grouping and paging.
+  actions:
+    - text: Get started
+      link: getting-started/install/
+      icon: right-arrow
+    - text: See the examples
+      link: examples/basic/
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+import Example from '../../components/Example.astro';
+import Hero from '../../examples/Sorting.svelte';
+
+<Example>
+  <Hero client:load />
+</Example>
+
+<CardGrid stagger>
+  <Card title="Built on SvGrid" icon="setting">
+    MaterialSvGrid is a thin wrapper over `@svgrid/grid`, so every `<SvGrid>` prop and export is available.
+  </Card>
+  <Card title="Fast with big data" icon="rocket">
+    Row and column virtualization keeps 100k+ rows smooth.
+  </Card>
+  <Card title="Material Design look" icon="seti:table">
+    The material theme sets SvGrid's `--sg-*` tokens, with a light and a dark palette.
+  </Card>
+  <Card title="Svelte 5 native" icon="puzzle">
+    Runes for state, snippets for rendering and plain objects for columns.
+  </Card>
+</CardGrid>
