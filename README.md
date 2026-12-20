@@ -1,20 +1,21 @@
 # Svelte Tables
 
-### _Data tables for Svelte 5 in six flavors_
+### _Data tables for Svelte 5 in nine flavors_
 
-Six table libraries live in this monorepo. They share a goal (a full featured data table with a Svelte 5 API of runes
-and snippets) and differ in two choices: where the table logic comes from, and which components draw it.
+Nine table libraries live in this monorepo. They share a goal (a data table with a Svelte 5 API of runes and snippets)
+and differ in two choices: where the table logic comes from, and which components draw it.
 
-|                                                 | **TanStack Table V9** logic                        | **Svelte Headless Table** logic                         |
-| ----------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------- |
-| **Material** ([Svelte Material UI](https://sveltematerialui.com)) | [`material-svelte-tanstack-table`](packages/material-tanstack-table) | [`material-svelte-headless-table`](packages/material-headless-table) |
-| **shadcn** ([shadcn-svelte](https://shadcn-svelte.com), bits-ui and Tailwind CSS 4) | [`shadcn-svelte-tanstack-table`](packages/shadcn-tanstack-table) | [`shadcn-svelte-headless-table`](packages/shadcn-headless-table) |
-| **Bootstrap** (Bootstrap 5, plain markup and classes) | [`bootstrap-svelte-tanstack-table`](packages/bootstrap-tanstack-table) | [`bootstrap-svelte-headless-table`](packages/bootstrap-headless-table) |
+|                                                 | **TanStack Table V9** logic                        | **Svelte Headless Table** logic                         | **SvGrid** logic                                   |
+| ----------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------- | -------------------------------------------------- |
+| **Material** ([Svelte Material UI](https://sveltematerialui.com)) | [`material-svelte-tanstack-table`](packages/material-tanstack-table) | [`material-svelte-headless-table`](packages/material-headless-table) | [`material-svelte-svgrid-table`](packages/material-svgrid-table) |
+| **shadcn** ([shadcn-svelte](https://shadcn-svelte.com), bits-ui and Tailwind CSS 4) | [`shadcn-svelte-tanstack-table`](packages/shadcn-tanstack-table) | [`shadcn-svelte-headless-table`](packages/shadcn-headless-table) | [`shadcn-svelte-svgrid-table`](packages/shadcn-svgrid-table) |
+| **Bootstrap** (Bootstrap 5, plain markup and classes) | [`bootstrap-svelte-tanstack-table`](packages/bootstrap-tanstack-table) | [`bootstrap-svelte-headless-table`](packages/bootstrap-headless-table) | [`bootstrap-svelte-svgrid-table`](packages/bootstrap-svgrid-table) |
 
 The TanStack packages are Svelte 5 ports of [Material React Table](https://github.com/KevinVandy/material-react-table)
 by Kevin Vandy, which they are based on (MIT licensed). The headless packages are smaller: they use only what
 [`@humanspeak/svelte-headless-table`](https://table.svelte.page) offers as plugins, and render rows with
-[`@humanspeak/svelte-virtual-list`](https://virtuallist.svelte.page) when virtualized.
+[`@humanspeak/svelte-virtual-list`](https://virtuallist.svelte.page) when virtualized. The SvGrid packages are thin themed
+wrappers over [`@svgrid/grid`](https://svgrid.com): the grid engine is SvGrid's, and the package supplies the theme.
 
 > **Status:** `4.0.0-alpha`. The TanStack packages match Material React Table v3 apart from the exceptions listed in
 > [Migrating from React](apps/material-tanstack-table-docs/src/content/docs/getting-started/migrating-from-react.mdx).
@@ -39,9 +40,10 @@ Each library has a documentation site (Astro + Starlight, with live Svelte examp
 
 - **Pick a TanStack package** for the full feature set and the TanStack table instance underneath.
 - **Pick a headless package** for a smaller table whose features are all Svelte Headless Table plugins.
+- **Pick an SvGrid package** for `@svgrid/grid`'s own engine and API, themed for your flavor.
 - **Pick Material** if your app uses Svelte Material UI and `--mdc-theme-*` variables, **shadcn** if it uses
   shadcn-svelte and Tailwind, **Bootstrap** if it uses Bootstrap 5 (the table follows your `--bs-*` variables and
-  `data-bs-theme`).
+  `data-bs-theme`). The SvGrid packages are themed through SvGrid's own `--sg-*` tokens instead.
 
 ## Features
 
@@ -100,6 +102,12 @@ Each one is a Svelte Headless Table plugin:
 
 Not included, because they are not plugins: column pinning, in-table editing, fuzzy search modes, facet counts and
 detail panels.
+
+### SvGrid packages
+
+The features are those of [`@svgrid/grid`](https://svgrid.com); see its documentation. Each package re-exports everything
+from `@svgrid/grid` and adds a themed component (`MaterialSvGrid`, `ShadcnSvGrid` or `BootstrapSvGrid`) that accepts the
+same props as `<SvGrid>`.
 
 ## Getting started
 
@@ -215,6 +223,26 @@ from `bootstrap-svelte-headless-table` for Bootstrap. Add
 Customization uses snippets where Material React Table used `renderX` options, for example `detailPanel`,
 `rowActions` and `topToolbarCustomActions` in the TanStack packages, and `cell` on a column in all of them.
 
+### SvGrid
+
+```bash
+npm install material-svelte-svgrid-table   # or shadcn-svelte-svgrid-table, bootstrap-svelte-svgrid-table
+```
+
+Importing the package pulls in its stylesheet, which sets SvGrid's `--sg-*` tokens for the flavor (`@svgrid/grid/themes/<flavor>.css`).
+The shadcn package needs Tailwind CSS 4 and the Bootstrap package needs Bootstrap 5, as above. Use the themed component
+in place of `<SvGrid>`:
+
+```svelte
+<script lang="ts">
+  import { MaterialSvGrid } from 'material-svelte-svgrid-table';
+</script>
+
+<MaterialSvGrid {...props} />
+```
+
+Use `ShadcnSvGrid` from `shadcn-svelte-svgrid-table` or `BootstrapSvGrid` from `bootstrap-svelte-svgrid-table` for the other flavors.
+
 ## Run it locally
 
 This repository uses npm workspaces and Vite+.
@@ -226,6 +254,7 @@ npm run storybook       # Material TanStack Storybook on :6006
 npm run storybook:shadcn-headless    # shadcn headless Storybook on :6006
 npm run storybook:material-headless  # Material headless Storybook on :6006
 npm run storybook:bootstrap-headless # Bootstrap headless Storybook on :6006
+npm run storybook:material-svgrid    # also :shadcn-svgrid, :bootstrap-svgrid
 npm run test            # unit and component tests
 npm run check           # svelte-check and astro check
 npm run lint            # oxlint
@@ -244,17 +273,17 @@ npm run build -w shadcn-svelte-headless-table-docs   # build a docs site (build 
 ```
 
 The workspace names are `material-svelte-tanstack-table`, `shadcn-svelte-tanstack-table`, `bootstrap-svelte-tanstack-table`,
-`material-svelte-headless-table`, `shadcn-svelte-headless-table` and `bootstrap-svelte-headless-table`, each with a
-`-docs` site (for example `bootstrap-svelte-headless-table-docs`). They are the npm package names, not the folder names.
+`material-svelte-headless-table`, `shadcn-svelte-headless-table` and `bootstrap-svelte-headless-table`, `material-svelte-svgrid-table`, `shadcn-svelte-svgrid-table` and
+`bootstrap-svelte-svgrid-table`, each with a `-docs` site (for example `bootstrap-svelte-headless-table-docs`). They are the npm package names, not the folder names.
 
 ## Publish to npm
 
 One script logs in (runs `npm login` if you are not), builds, runs `svelte-check` and the tests, then publishes all
-six libraries. Versions that are already on npm are skipped.
+nine libraries. Versions that are already on npm are skipped.
 
 ```bash
 npm run publish:all -- --dry-run          # everything except the upload
-npm run publish:all                       # publish all six
+npm run publish:all                       # publish all nine
 npm run publish:all -- shadcn-svelte-headless-table   # only some (package name or folder)
 npm run publish:all -- --otp 123456       # one-time password, if you use 2FA
 npm run publish:all -- --tag next         # publish under a dist-tag
@@ -263,7 +292,7 @@ npm run publish:all -- --skip-checks      # skip svelte-check and the tests
 
 ## Deploy the docs to GitHub Pages
 
-`npm run build:pages` ([`scripts/build-pages.mjs`](scripts/build-pages.mjs)) builds all six docs sites into `_site/`,
+`npm run build:pages` ([`scripts/build-pages.mjs`](scripts/build-pages.mjs)) builds all nine docs sites into `_site/`,
 one folder per site, with a landing page that links to each. Publish that folder with any static host, such as GitHub
 Pages:
 
@@ -275,6 +304,9 @@ https://<owner>.github.io/svelte-tables/bootstrap-tanstack/
 https://<owner>.github.io/svelte-tables/material-headless/
 https://<owner>.github.io/svelte-tables/shadcn-headless/
 https://<owner>.github.io/svelte-tables/bootstrap-headless/
+https://<owner>.github.io/svelte-tables/material-svgrid/
+https://<owner>.github.io/svelte-tables/shadcn-svgrid/
+https://<owner>.github.io/svelte-tables/bootstrap-svgrid/
 ```
 
 Each site is built with `BASE_PATH=/<repository>/<site>` (absolute links in the docs get that prefix). Set `PAGES_REPO`
@@ -294,6 +326,9 @@ from this repository, with the repository root as the root directory:
 | shadcn headless | `npm ci && npm run build:cloudflare -w shadcn-svelte-headless-table-docs` | `apps/shadcn-headless-table-docs/dist` |
 | Bootstrap TanStack | `npm ci && npm run build:cloudflare -w bootstrap-svelte-tanstack-table-docs` | `apps/bootstrap-tanstack-table-docs/dist` |
 | Bootstrap headless | `npm ci && npm run build:cloudflare -w bootstrap-svelte-headless-table-docs` | `apps/bootstrap-headless-table-docs/dist` |
+| Material SvGrid | `npm ci && npm run build:cloudflare -w material-svelte-svgrid-table-docs` | `apps/material-svgrid-table-docs/dist` |
+| shadcn SvGrid | `npm ci && npm run build:cloudflare -w shadcn-svelte-svgrid-table-docs` | `apps/shadcn-svgrid-table-docs/dist` |
+| Bootstrap SvGrid | `npm ci && npm run build:cloudflare -w bootstrap-svelte-svgrid-table-docs` | `apps/bootstrap-svgrid-table-docs/dist` |
 
 - `build:cloudflare` builds the library first, then the site, because the site uses the built package.
 - The repository has a `.node-version` file (Node 22), which Pages reads. Set `NODE_VERSION` in the project settings

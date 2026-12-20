@@ -30,6 +30,11 @@ Workspace (npm) names are **not** the folder names: `svelte-` is inserted after 
 | `packages/shadcn-headless-table`    | `shadcn-svelte-headless-table`    | `ShadcnHeadlessTable`    |                              |
 | `packages/bootstrap-headless-table` | `bootstrap-svelte-headless-table` | `BootstrapHeadlessTable` |                              |
 
+Three more packages, `material-svgrid-table`, `shadcn-svgrid-table` and `bootstrap-svgrid-table` (npm `<flavor>-svelte-svgrid-table`,
+components `MaterialSvGrid`, `ShadcnSvGrid`, `BootstrapSvGrid`), are thin themed wrappers over `@svgrid/grid`. Theming there is
+SvGrid's own `--sg-*` tokens via `@svgrid/grid/themes/<flavor>.css`. `@svgrid/grid` is pinned to a version that passes
+`min-release-age` in `.npmrc`.
+
 Docs sites: `apps/<folder>-docs`, workspace `<npm name>-docs` (for example `bootstrap-svelte-headless-table-docs`).
 
 ## Commands

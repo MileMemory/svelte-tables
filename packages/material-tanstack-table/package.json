@@ -79,14 +79,14 @@
     "@smui/switch": "^9.0.6",
     "@smui/textfield": "^9.0.6",
     "@tanstack/match-sorter-utils": "9.2.6",
-    "@tanstack/svelte-table": "9.3.1",
-    "@tanstack/virtual-core": "^3.19.8"
+    "@tanstack/svelte-table": "9.3.2",
+    "@tanstack/virtual-core": "^3.19.17"
   },
   "devDependencies": {
     "@faker-js/faker": "^10.6.0",
     "@storybook/addon-a11y": "^11.0.2",
     "@storybook/addon-docs": "^11.0.2",
-    "@storybook/addon-svelte-csf": "^5.1.5",
+    "@storybook/addon-svelte-csf": "^5.1.6",
     "@storybook/addon-themes": "^11.0.2",
     "@storybook/svelte-vite": "^11.0.2",
     "@sveltejs/package": "^3.0.1",
