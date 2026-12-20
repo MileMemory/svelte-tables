@@ -1,0 +1,73 @@
+{
+  "name": "bootstrap-svelte-svgrid-table",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "A Bootstrap 5 themed data grid for Svelte 5, built on @svgrid/grid.",
+  "author": "MileMemory",
+  "keywords": [
+    "svelte",
+    "svelte5",
+    "svgrid",
+    "bootstrap",
+    "data grid",
+    "data table"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MileMemory/svelte-tables.git",
+    "directory": "packages/bootstrap-svgrid-table"
+  },
+  "homepage": "https://github.com/MileMemory/svelte-tables/tree/main/packages/bootstrap-svgrid-table",
+  "bugs": {
+    "url": "https://github.com/MileMemory/svelte-tables/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "svelte": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "svelte": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "src",
+    "dist",
+    "!dist/**/*.test.*",
+    "!dist/**/*.spec.*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "svelte-package -i src/lib -o dist",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "svelte": "^5.0.0"
+  },
+  "dependencies": {
+    "@svgrid/grid": "^3.0.43"
+  },
+  "devDependencies": {
+    "@sveltejs/package": "^3.0.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.1",
+    "@types/node": "^26.6.5",
+    "jsdom": "^30.1.3",
+    "svelte": "^5.57.3",
+    "svelte-check": "^4.7.7",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.5",
+    "vitest": "^5.0.5"
+  }
+}
