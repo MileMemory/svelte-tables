@@ -10,8 +10,6 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
-    include: [
-      'src/**/*.test.{ts,svelte.ts}'
-    ],
+    include: ['src/**/*.test.{ts,svelte.ts}'],
   },
 });
