@@ -28,7 +28,9 @@
     "storybook:material-headless": "npm run storybook -w material-svelte-headless-table",
     "format": "vp fmt",
     "format:check": "vp fmt --check",
+    "version:all": "node scripts/version.mjs",
     "publish:all": "node scripts/publish.mjs",
+    "publish:dry": "node scripts/publish.mjs --dry",
     "build:pages": "node scripts/build-pages.mjs"
   },
   "devDependencies": {

@@ -79,7 +79,7 @@ packages/<name>/
 TanStack packages also have `create<Flavor>SvelteTable.svelte.ts`, `features.ts`, `tableOptions.ts`, `fns/`, `hooks/`.
 Headless packages have `createHeadlessTable.svelte.ts`.
 
-Other places: `scripts/` (`publish.mjs`, `build-pages.mjs`), `.github/ISSUE_TEMPLATE/` (there is no CI workflow), per docs
+Other places: `scripts/` (`version.mjs`, `publish.mjs`, `build-pages.mjs`), `.github/ISSUE_TEMPLATE/` (there is no CI workflow), per docs
 site `wrangler.jsonc` and `public/_headers`. Docs API reference pages are generated from library types by
 `apps/material-tanstack-table-docs/scripts/generate-api.mjs`; do not hand edit generated output.
 
@@ -104,7 +104,7 @@ site `wrangler.jsonc` and `public/_headers`. Docs API reference pages are genera
   popovers (`floatingAnchor.ts`) are hand-rolled with `getBoundingClientRect` rather than Popper/Floating UI.
 - Add or update a Storybook story and a test when you add or fix a feature. Keep docs pages in
   `apps/*/src/content/docs` in sync with API changes.
-- Do not bump versions or publish. `npm run publish:all` is for the maintainer.
+- Do not bump versions or publish. `npm run version:all` and `npm run publish:all` are for the maintainer.
 
 ## Before you finish
 

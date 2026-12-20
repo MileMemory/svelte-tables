@@ -279,6 +279,16 @@ The workspace names are `material-svelte-tanstack-table`, `shadcn-svelte-tanstac
 
 ## Publish to npm
 
+Set the versions first. `version:all` bumps (or sets) the version of every library, and updates `package-lock.json` to
+match. Each library keeps its own number, so a bump keyword applies to each one separately:
+
+```bash
+npm run version:all -- patch                          # also minor, major
+npm run version:all -- 1.0.0-alpha.1                  # set one version everywhere
+npm run version:all -- patch shadcn-svelte-headless-table   # only some (package name or folder)
+npm run version:all -- minor --dry-run                # show the changes without writing
+```
+
 One script logs in (runs `npm login` if you are not), builds, runs `svelte-check` and the tests, then publishes all
 nine libraries. Versions that are already on npm are skipped.
 
