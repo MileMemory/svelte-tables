@@ -22,7 +22,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.14",
     "shadcn-svelte-headless-table": "*",
-    "svelte": "^5.60.2",
+    "svelte": "^5.61.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"
   },
@@ -30,6 +30,6 @@
     "node": ">=22.23.4"
   },
   "devDependencies": {
-    "svelte-check": "^4.7.9"
+    "svelte-check": "^4.8.0"
   }
 }
