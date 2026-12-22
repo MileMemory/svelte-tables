@@ -1,6 +1,6 @@
 {
   "name": "material-svelte-svgrid-table",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "description": "A Material Design themed data grid for Svelte 5, built on @svgrid/grid.",
   "author": "MileMemory",

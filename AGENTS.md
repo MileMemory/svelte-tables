@@ -29,24 +29,30 @@ For npm's `-w` flag, insert `svelte-` after the flavor in the folder name. Appen
 | `packages/material-tanstack-table`  | `material-svelte-tanstack-table`  | `MaterialSvelteTable`    | `createMaterialSvelteTable`  |
 | `packages/shadcn-tanstack-table`    | `shadcn-svelte-tanstack-table`    | `ShadcnSvelteTable`      | `createShadcnSvelteTable`    |
 | `packages/bootstrap-tanstack-table` | `bootstrap-svelte-tanstack-table` | `BootstrapSvelteTable`   | `createBootstrapSvelteTable` |
-| `packages/material-headless-table`  | `material-svelte-headless-table`  | `MaterialHeadlessTable`  |                              |
-| `packages/shadcn-headless-table`    | `shadcn-svelte-headless-table`    | `ShadcnHeadlessTable`    |                              |
-| `packages/bootstrap-headless-table` | `bootstrap-svelte-headless-table` | `BootstrapHeadlessTable` |                              |
+| `packages/material-headless-table`  | `material-svelte-headless-table`  | `MaterialHeadlessTable`  | `createHeadlessTable`        |
+| `packages/shadcn-headless-table`    | `shadcn-svelte-headless-table`    | `ShadcnHeadlessTable`    | `createHeadlessTable`        |
+| `packages/bootstrap-headless-table` | `bootstrap-svelte-headless-table` | `BootstrapHeadlessTable` | `createHeadlessTable`        |
 | `packages/material-svgrid-table`    | `material-svelte-svgrid-table`    | `MaterialSvGrid`         |                              |
 | `packages/shadcn-svgrid-table`      | `shadcn-svelte-svgrid-table`      | `ShadcnSvGrid`           |                              |
 | `packages/bootstrap-svgrid-table`   | `bootstrap-svelte-svgrid-table`   | `BootstrapSvGrid`        |                              |
 
-The SvGrid packages re-export `@svgrid/grid` and forward props to `<SvGrid>`. Each entry point imports
-`styles.css`, which loads `@svgrid/grid/themes/<flavor>.css` for SvGrid's `--sg-*` tokens.
+For TanStack and Headless, check the library's `peerDependencies` when documenting setup. The shadcn packages
+require Tailwind CSS 4 and the Bootstrap packages require Bootstrap 5.3. Import the library's `styles.css` after
+the framework CSS.
+
+The SvGrid packages only require Svelte 5 as a peer. They re-export `@svgrid/grid` and forward props to
+`<SvGrid>` using `ComponentProps<typeof SvGrid<TFeatures, TData>>`. Each entry point imports `styles.css`,
+which loads `@svgrid/grid/themes/<flavor>.css` for SvGrid's `--sg-*` tokens.
 
 ## Commands
 
-Run from the repo root with Node 24 (`.node-version`) and the npm version in `package.json` (`packageManager`).
-The root `engines.node` minimum is `22.23.4`. The scripts use Vite+ (`vp`).
+Run from the repo root with Node 24 ([`.node-version`](.node-version)) and npm 12.2.3
+([`packageManager` in package.json](package.json)). The root `engines.node` minimum is `22.23.4`.
+The scripts use Vite+ (`vp`).
 
 ```bash
 npm install
-npm run test                         # all workspaces (vitest, jsdom)
+npm run test                         # all nine libraries (Vitest, jsdom)
 npm run check                        # builds Material TanStack and its docs, then checks all workspaces
 npm run lint                         # oxlint via vp
 npm run format                       # oxfmt via vp (format:check to verify only)
@@ -57,17 +63,32 @@ npm run dev   -w <docs-workspace>    # docs site on :3000
 npm run storybook                    # Material TanStack Storybook on :6006
 npm run storybook -w <workspace>     # any library's Storybook on :6006
 npm run version:all -- patch --dry-run   # preview a version bump (maintainer only)
-npm run publish:dry                  # publish everything except the upload (maintainer only)
+npm run publish:dry                  # check unpublished versions and preview packages (maintainer only)
 npm run build:pages                  # build all nine docs sites into _site/ (GitHub Pages layout)
 ```
 
-The root `build`, `dev`, `lib:*`, `docs:*` and `storybook` scripts target only the Material TanStack package. Use
-`-w <workspace>` (the npm names above) for the other eight.
+The root `build`, `dev`, `lib:*`, `docs:*`, `test:watch`, `storybook` and `storybook:build` scripts target
+Material TanStack. Use `-w <workspace>` with the npm names above for the other eight.
+
+## Docs workflow
 
 All nine docs sites use the matching library's `src/lib` during `astro dev`. For Material TanStack and Material
 Headless, run `npm run styles -w <library-workspace>` if the generated stylesheet is missing.
-Production builds use the packaged library. Build it first, then build the site, or use
-`npm run build:cloudflare -w <docs-workspace>` for both steps.
+Production builds use the packaged library. Build the library first, then the site.
+
+Each TanStack site regenerates its API pages from library types in `predev` and `prebuild`.
+The `build:cloudflare` script builds the library and calls `astro build` directly, skipping the site's `prebuild`.
+After a TanStack type change, run `npm run generate:api -w <docs-workspace>` before using that script.
+
+For example, to check a shadcn TanStack change and rebuild its reference pages locally, run these commands.
+
+```bash
+npm run test -w shadcn-svelte-tanstack-table
+npm run check -w shadcn-svelte-tanstack-table
+npm run build -w shadcn-svelte-tanstack-table
+npm run build -w shadcn-svelte-tanstack-table-docs
+npm run check -w shadcn-svelte-tanstack-table-docs
+```
 
 ## Layout
 
@@ -84,9 +105,6 @@ packages/<name>/
 TanStack and Headless packages also have `types/`, `types.ts` and 39 locales in `locales/`.
 TanStack adds `create<Flavor>SvelteTable.svelte.ts`, `features.ts`, `tableOptions.ts`, `fns/` and `hooks/`.
 Headless uses `createHeadlessTable.svelte.ts`.
-
-Each TanStack site runs its own `scripts/generate-api.mjs` in `predev` and `prebuild`. After changing library types,
-run `npm run generate:api -w <docs-workspace>` to refresh that site's reference pages.
 
 `scripts/version.mjs` and `scripts/publish.mjs` discover libraries through `scripts/lib/libraries.mjs`.
 `scripts/build-pages.mjs` maintains its own site list. Each site has `wrangler.jsonc` and `public/_headers`.
@@ -124,5 +142,6 @@ Issue templates live in `.github/ISSUE_TEMPLATE/`.
 ## Pitfalls
 
 - Windows is a first class dev platform here; scripts use `node` (`.mjs`), not shell-only syntax.
-- Respect `min-release-age` in `.npmrc` when updating dependencies. Do not regenerate `package-lock.json` unprompted.
+- Respect the seven-day `min-release-age` in [`.npmrc`](.npmrc) when updating dependencies. Do not regenerate
+  `package-lock.json` unprompted.
 - Do not edit `dist/`, `node_modules/`, or generated API docs.

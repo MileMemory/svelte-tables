@@ -2,8 +2,7 @@
 
 ### _Data tables for Svelte 5 in nine flavors_
 
-Nine table libraries live in this monorepo. They share a goal (a data table with a Svelte 5 API of runes and snippets)
-and differ in two choices: where the table logic comes from, and which components draw it.
+Choose a table engine by column and a visual style by row. Each cell links to the package for that combination.
 
 |                                                 | **TanStack Table V9** logic                        | **Svelte Headless Table** logic                         | **SvGrid** logic                                   |
 | ----------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------- | -------------------------------------------------- |
@@ -11,11 +10,10 @@ and differ in two choices: where the table logic comes from, and which component
 | **shadcn** ([shadcn-svelte](https://shadcn-svelte.com), bits-ui and Tailwind CSS 4) | [`shadcn-svelte-tanstack-table`](packages/shadcn-tanstack-table) | [`shadcn-svelte-headless-table`](packages/shadcn-headless-table) | [`shadcn-svelte-svgrid-table`](packages/shadcn-svgrid-table) |
 | **Bootstrap** (Bootstrap 5, plain markup and classes) | [`bootstrap-svelte-tanstack-table`](packages/bootstrap-tanstack-table) | [`bootstrap-svelte-headless-table`](packages/bootstrap-headless-table) | [`bootstrap-svelte-svgrid-table`](packages/bootstrap-svgrid-table) |
 
-The TanStack packages are Svelte 5 ports of [Material React Table](https://github.com/KevinVandy/material-react-table)
-by Kevin Vandy, which they are based on (MIT licensed). The headless packages are smaller: they use only what
-[`@humanspeak/svelte-headless-table`](https://table.svelte.page) offers as plugins, and render rows with
-[`@humanspeak/svelte-virtual-list`](https://virtuallist.svelte.page) when virtualized. The SvGrid packages are thin themed
-wrappers over [`@svgrid/grid`](https://svgrid.com): the grid engine is SvGrid's, and the package supplies the theme.
+The TanStack packages port Kevin Vandy's [Material React Table](https://github.com/KevinVandy/material-react-table)
+to Svelte 5. The Headless packages combine [Svelte Headless Table](https://table.svelte.page) plugins with
+[Svelte Virtual List](https://virtuallist.svelte.page) for row virtualization. The SvGrid packages load a theme
+and forward your props to [`@svgrid/grid`](https://svgrid.com).
 
 > **Status:** alpha. The TanStack packages match Material React Table v3 apart from the exceptions listed in
 > [Migrating from React](apps/material-tanstack-table-docs/src/content/docs/getting-started/migrating-from-react.mdx).
@@ -39,7 +37,7 @@ Each library has a documentation site (Astro + Starlight, with live Svelte examp
 ## Which one?
 
 - **Pick a TanStack package** for the full feature set and the TanStack table instance underneath.
-- **Pick a headless package** for a smaller table whose features are all Svelte Headless Table plugins.
+- **Pick a Headless package** for a smaller table built around Svelte Headless Table plugins.
 - **Pick an SvGrid package** for `@svgrid/grid`'s own engine and API, themed for your flavor.
 - **Pick Material** if your app uses Svelte Material UI and `--mdc-theme-*` variables, **shadcn** if it uses
   shadcn-svelte and Tailwind, **Bootstrap** if it uses Bootstrap 5 (the table follows your `--bs-*` variables and
@@ -86,7 +84,7 @@ _All features can be enabled or disabled_
 
 ### Headless packages
 
-Each one is a Svelte Headless Table plugin:
+Svelte Headless Table plugins handle these features.
 
 - [x] Sorting, with multi sort (`addSortBy`)
 - [x] Column filters: text, select, range and checkbox (`addColumnFilters`)
@@ -97,6 +95,9 @@ Each one is a Svelte Headless Table plugin:
 - [x] Column ordering via drag and drop (`addColumnOrder`)
 - [x] Column resizing (`addResizedColumns`)
 - [x] Grouping with aggregation, and expandable groups (`addGroupBy`, `addExpandedRows`)
+
+The components also provide the following features.
+
 - [x] Row virtualization (`@humanspeak/svelte-virtual-list`)
 - [x] Density toggle, striped rows, loading bar, footers and 39 built in locales
 
@@ -105,14 +106,16 @@ detail panels.
 
 ### SvGrid packages
 
-The features are those of [`@svgrid/grid`](https://svgrid.com); see its documentation. Each package re-exports everything
-from `@svgrid/grid` and adds a themed component (`MaterialSvGrid`, `ShadcnSvGrid` or `BootstrapSvGrid`) that accepts the
-same props as `<SvGrid>`.
+Each package re-exports [`@svgrid/grid`](https://svgrid.com) and adds a themed component
+(`MaterialSvGrid`, `ShadcnSvGrid` or `BootstrapSvGrid`) that accepts the same props as `<SvGrid>`.
+See the [Storybook examples](packages/material-svgrid-table/stories) for sorting, filtering,
+pagination, selection, grouping, editing and virtualization.
 
 ## Getting started
 
-All packages need **Svelte 5**. The shadcn packages also need **Tailwind CSS 4**, and the Bootstrap packages need
-**Bootstrap 5**.
+All nine packages require **Svelte 5**. For TanStack and Headless, the shadcn packages also require
+**Tailwind CSS 4** and the Bootstrap packages require **Bootstrap 5.3**. The SvGrid wrappers include their
+themes and only require Svelte as a peer dependency.
 
 ### TanStack, Material
 
@@ -193,10 +196,17 @@ The component and the options are the same as above, with `BootstrapSvelteTable`
 ### Headless
 
 ```bash
-npm install material-svelte-headless-table   # or shadcn-svelte-headless-table, bootstrap-svelte-headless-table
+npm install shadcn-svelte-headless-table
 ```
 
-Import the same stylesheet as above for the flavor you chose, then pass `columns` and `data`. Every feature is a prop:
+Import the Headless stylesheet after Tailwind in your global CSS.
+
+```css
+@import 'tailwindcss';
+@import 'shadcn-svelte-headless-table/styles.css';
+```
+
+Pass `columns` and `data` directly to the component and enable features with props.
 
 ```svelte
 <script lang="ts">
@@ -210,15 +220,21 @@ Import the same stylesheet as above for the flavor you chose, then pass `columns
     { accessor: 'city', header: 'City', filterVariant: 'select' },
   ];
 
-  let data = $state<Person[]>([]);
+  let data = $state<Person[]>([
+    { name: 'John', age: 30, city: 'Boston' },
+    { name: 'Sara', age: 25, city: 'Austin' },
+  ]);
 </script>
 
 <ShadcnHeadlessTable {columns} {data} enableRowSelection enableColumnFilters enableGrouping />
 ```
 
-Use `MaterialHeadlessTable` from `material-svelte-headless-table` for the Material flavor, or `BootstrapHeadlessTable`
-from `bootstrap-svelte-headless-table` for Bootstrap. Add
-`enableVirtualization height={480}` to render only the rows in view.
+Add `enableVirtualization height={480}` to render only the rows in view.
+
+- For Material, use `MaterialHeadlessTable` from `material-svelte-headless-table` and import
+  `material-svelte-headless-table/styles.css` once.
+- For Bootstrap, use `BootstrapHeadlessTable` from `bootstrap-svelte-headless-table` and import
+  `bootstrap-svelte-headless-table/styles.css` after Bootstrap.
 
 Customization uses snippets where Material React Table used `renderX` options, for example `detailPanel`,
 `rowActions` and `topToolbarCustomActions` in the TanStack packages, and `cell` on a column in all of them.
@@ -229,23 +245,35 @@ Customization uses snippets where Material React Table used `renderX` options, f
 npm install material-svelte-svgrid-table   # or shadcn-svelte-svgrid-table, bootstrap-svelte-svgrid-table
 ```
 
-Importing the package pulls in its stylesheet, which sets SvGrid's `--sg-*` tokens for the flavor (`@svgrid/grid/themes/<flavor>.css`).
-The shadcn package needs Tailwind CSS 4 and the Bootstrap package needs Bootstrap 5, as above. Use the themed component
-in place of `<SvGrid>`:
+Importing the package loads the theme's `--sg-*` variables. You can import the grid types from the same package.
 
 ```svelte
 <script lang="ts">
-  import { MaterialSvGrid } from 'material-svelte-svgrid-table';
+  import { MaterialSvGrid, type GridColumns } from 'material-svelte-svgrid-table';
+
+  type Person = { name: string; age: number };
+  const columns: GridColumns<Person> = [
+    { field: 'name', header: 'Name' },
+    { field: 'age', header: 'Age' },
+  ];
+  const data: Person[] = [
+    { name: 'John', age: 30 },
+    { name: 'Sara', age: 25 },
+  ];
 </script>
 
-<MaterialSvGrid {...props} />
+<div style="height: 320px">
+  <MaterialSvGrid {data} {columns} sortable filterable />
+</div>
 ```
 
 Use `ShadcnSvGrid` from `shadcn-svelte-svgrid-table` or `BootstrapSvGrid` from `bootstrap-svelte-svgrid-table` for the other flavors.
 
 ## Run it locally
 
-This repository uses npm workspaces and Vite+.
+Run commands from the repository root with Node 24 ([`.node-version`](.node-version)) and npm 12.2.3
+([`packageManager` in package.json](package.json)). The repository uses npm workspaces and Vite+.
+[`.npmrc`](.npmrc) sets a seven-day minimum release age for dependency updates.
 
 ```bash
 npm install
@@ -255,27 +283,28 @@ npm run storybook:shadcn-headless    # shadcn headless Storybook on :6006
 npm run storybook:material-headless  # Material headless Storybook on :6006
 npm run storybook:bootstrap-headless # Bootstrap headless Storybook on :6006
 npm run storybook:material-svgrid    # also :shadcn-svgrid, :bootstrap-svgrid
-npm run test            # unit and component tests
-npm run check           # svelte-check and astro check
+npm run test            # unit and component tests for all nine libraries
+npm run check           # build Material TanStack and its docs, then check all 18 workspaces
 npm run lint            # oxlint
 npm run format          # oxfmt (format:check to verify only)
-npm run build           # build the library, then the docs
+npm run build           # build Material TanStack, then its docs
 ```
 
-The root scripts target the Material TanStack package (apart from the `storybook:*` variants above). Run the others by
-workspace name:
+To work on one library and its docs, pass the npm name from the [package matrix](#svelte-tables) to `-w`.
+Append `-docs` for its site. For example, these commands target shadcn Headless.
 
 ```bash
 npm run build -w shadcn-svelte-headless-table        # build a library
 npm run test  -w shadcn-svelte-headless-table        # test a library
+npm run storybook -w shadcn-svelte-headless-table    # Storybook on :6006
 npm run dev   -w shadcn-svelte-headless-table-docs   # a docs site on :3000
 npm run build -w shadcn-svelte-headless-table-docs   # build a docs site (build the library first)
 ```
 
-The workspace names are `material-svelte-tanstack-table`, `shadcn-svelte-tanstack-table`, `bootstrap-svelte-tanstack-table`,
-`material-svelte-headless-table`, `shadcn-svelte-headless-table`, `bootstrap-svelte-headless-table`,
-`material-svelte-svgrid-table`, `shadcn-svelte-svgrid-table` and `bootstrap-svelte-svgrid-table`, each with a `-docs` site
-(for example `bootstrap-svelte-headless-table-docs`). They are the npm package names, not the folder names.
+During development, each site reads its library's `src/lib` directly. Production builds use the packaged library.
+The three TanStack sites regenerate their API pages when you run `dev` or `build` in the docs workspace.
+To refresh those pages separately, run `npm run generate:api -w material-svelte-tanstack-table-docs`
+or substitute the matching TanStack site.
 
 ## Publish to npm
 
@@ -290,11 +319,12 @@ npm run version:all -- patch shadcn-svelte-headless-table   # only some (package
 npm run version:all -- minor --dry-run                # show the changes without writing
 ```
 
-One script logs in (runs `npm login` if you are not), builds, runs `svelte-check` and the tests, then publishes every
-library. Versions that are already on npm are skipped.
+The publish script skips versions already on npm, then builds, checks and tests all remaining libraries before
+publishing any of them. A dry run checks the registry and runs `npm publish --dry-run` without logging in or
+uploading packages.
 
 ```bash
-npm run publish:all -- --dry-run          # everything except the upload (shortcut: npm run publish:dry)
+npm run publish:dry                       # same as npm run publish:all -- --dry-run
 npm run publish:all                       # publish every library
 npm run publish:all -- shadcn-svelte-headless-table   # only some (package name or folder)
 npm run publish:all -- --otp 123456       # one-time password, if you use 2FA
@@ -342,9 +372,9 @@ from this repository, with the repository root as the root directory:
 | shadcn SvGrid | `npm ci && npm run build:cloudflare -w shadcn-svelte-svgrid-table-docs` | `apps/shadcn-svgrid-table-docs/dist` |
 | Bootstrap SvGrid | `npm ci && npm run build:cloudflare -w bootstrap-svelte-svgrid-table-docs` | `apps/bootstrap-svgrid-table-docs/dist` |
 
-- `build:cloudflare` builds the library first, then the site, because the site uses the built package.
-- The repository has a `.node-version` file (Node 22), which Pages reads. Set `NODE_VERSION` in the project settings
-  if you prefer.
+- `build:cloudflare` builds the library and calls `astro build` directly. If you changed TanStack types,
+  run `npm run generate:api -w <docs-workspace>` first because this command skips the site's `prebuild` hook.
+- Use Node 24 to match [`.node-version`](.node-version). Set `NODE_VERSION` in the project settings if needed.
 - The site's URL for the sitemap and canonical links comes from `SITE_URL`, or from `CF_PAGES_URL` when that is not set.
   Set `SITE_URL` to the custom domain.
 - Each site has a `wrangler.jsonc` and a `public/_headers` file (security headers, long caching for `/_astro/*`).

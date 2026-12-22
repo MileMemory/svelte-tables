@@ -1,6 +1,6 @@
 {
   "name": "bootstrap-svelte-tanstack-table",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "license": "MIT",
   "description": "A fully featured Bootstrap 5 implementation of TanStack Table V9 for Svelte 5, written from the ground up in TypeScript.",
   "author": "MileMemory",

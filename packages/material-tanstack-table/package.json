@@ -1,6 +1,6 @@
 {
   "name": "material-svelte-tanstack-table",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "license": "MIT",
   "description": "A fully featured Svelte Material UI (SMUI) implementation of TanStack Table V9 for Svelte 5, written from the ground up in TypeScript.",
   "author": "MileMemory",
