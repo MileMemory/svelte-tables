@@ -5,8 +5,7 @@ Guidance for AI coding agents working in this repository. Humans should read [RE
 
 ## What this repo is
 
-An npm-workspaces monorepo of nine Svelte 5 data table libraries (six TanStack/headless, three SvGrid wrappers) and their
-docs sites.
+This npm monorepo pairs nine Svelte 5 table libraries in `packages/` with nine Astro and Starlight sites in `apps/`.
 
 | Library (`packages/`)      | Table logic                         | Components                         | Docs site (`apps/`)             |
 | -------------------------- | ----------------------------------- | ---------------------------------- | ------------------------------- |
@@ -16,11 +15,14 @@ docs sites.
 | `material-headless-table`  | `@humanspeak/svelte-headless-table` | Svelte Material UI                 | `material-headless-table-docs`  |
 | `shadcn-headless-table`    | `@humanspeak/svelte-headless-table` | shadcn-svelte, bits-ui, Tailwind 4 | `shadcn-headless-table-docs`    |
 | `bootstrap-headless-table` | `@humanspeak/svelte-headless-table` | Bootstrap 5 (plain markup/classes) | `bootstrap-headless-table-docs` |
+| `material-svgrid-table`    | `@svgrid/grid`                      | SvGrid with the Material theme     | `material-svgrid-table-docs`    |
+| `shadcn-svgrid-table`      | `@svgrid/grid`                      | SvGrid with the shadcn theme       | `shadcn-svgrid-table-docs`      |
+| `bootstrap-svgrid-table`   | `@svgrid/grid`                      | SvGrid with the Bootstrap theme    | `bootstrap-svgrid-table-docs`   |
 
 The TanStack packages are Svelte 5 ports of Material React Table v3 (MIT, Kevin Vandy). Keep API names close to it
 unless the port needs a Svelte idiom (snippets instead of `renderX`, getters instead of changing option values).
 
-Workspace (npm) names are **not** the folder names: `svelte-` is inserted after the flavor, and sites add `-docs`.
+For npm's `-w` flag, insert `svelte-` after the flavor in the folder name. Append `-docs` for the site.
 
 | Folder                              | Workspace / npm name              | Component                | Creator                      |
 | ----------------------------------- | --------------------------------- | ------------------------ | ---------------------------- |
@@ -34,27 +36,26 @@ Workspace (npm) names are **not** the folder names: `svelte-` is inserted after 
 | `packages/shadcn-svgrid-table`      | `shadcn-svelte-svgrid-table`      | `ShadcnSvGrid`           |                              |
 | `packages/bootstrap-svgrid-table`   | `bootstrap-svelte-svgrid-table`   | `BootstrapSvGrid`        |                              |
 
-The three `*-svgrid-table` packages are thin themed wrappers over `@svgrid/grid`. Theming there is
-SvGrid's own `--sg-*` tokens via `@svgrid/grid/themes/<flavor>.css`. `@svgrid/grid` is pinned to a version that passes
-`min-release-age` in `.npmrc`.
-
-Docs sites: `apps/<folder>-docs`, workspace `<npm name>-docs` (for example `bootstrap-svelte-headless-table-docs`).
+The SvGrid packages re-export `@svgrid/grid` and forward props to `<SvGrid>`. Each entry point imports
+`styles.css`, which loads `@svgrid/grid/themes/<flavor>.css` for SvGrid's `--sg-*` tokens.
 
 ## Commands
 
-Run from the repo root. Tooling is Vite+ (`vp`); formatting and linting use oxfmt and oxlint.
+Run from the repo root with Node 24 (`.node-version`) and the npm version in `package.json` (`packageManager`).
+The root `engines.node` minimum is `22.23.4`. The scripts use Vite+ (`vp`).
 
 ```bash
 npm install
 npm run test                         # all workspaces (vitest, jsdom)
-npm run check                        # builds the Material TanStack lib, then svelte-check and astro check everywhere
+npm run check                        # builds Material TanStack and its docs, then checks all workspaces
 npm run lint                         # oxlint via vp
 npm run format                       # oxfmt via vp (format:check to verify only)
 npm run build -w <workspace>         # build one library or docs site
 npm run test  -w <workspace>         # test one library
+npm run check -w <workspace>         # check one library or docs site
 npm run dev   -w <docs-workspace>    # docs site on :3000
 npm run storybook                    # Material TanStack Storybook on :6006
-npm run storybook:shadcn-headless    # also :material-headless, :bootstrap-headless, :material-svgrid, :shadcn-svgrid, :bootstrap-svgrid
+npm run storybook -w <workspace>     # any library's Storybook on :6006
 npm run version:all -- patch --dry-run   # preview a version bump (maintainer only)
 npm run publish:dry                  # publish everything except the upload (maintainer only)
 npm run build:pages                  # build all nine docs sites into _site/ (GitHub Pages layout)
@@ -63,31 +64,33 @@ npm run build:pages                  # build all nine docs sites into _site/ (Gi
 The root `build`, `dev`, `lib:*`, `docs:*` and `storybook` scripts target only the Material TanStack package. Use
 `-w <workspace>` (the npm names above) for the other eight.
 
-A docs site imports its built library, so build the library before building the docs (`build:cloudflare` does both).
-The Material TanStack docs dev server is the exception and reads `src/lib` directly.
+All nine docs sites use the matching library's `src/lib` during `astro dev`. For Material TanStack and Material
+Headless, run `npm run styles -w <library-workspace>` if the generated stylesheet is missing.
+Production builds use the packaged library. Build it first, then build the site, or use
+`npm run build:cloudflare -w <docs-workspace>` for both steps.
 
 ## Layout
 
-Each library has the same shape:
+All libraries share these paths.
 
 ```
 packages/<name>/
   src/lib/          # public source; index.ts is the entry point
     components/     # Svelte components
-    types/ types.ts # public types
-    locales/        # 39 built in locales
-    styles.css      # shipped stylesheet (Material: pre-compiled Sass; shadcn: Tailwind scan + tokens; bootstrap: --bs-* bridge)
-  stories/          # Storybook stories (TanStack Material has 400+)
+    styles.css      # shipped stylesheet
+  stories/          # Storybook stories
 ```
 
-TanStack packages also have `create<Flavor>SvelteTable.svelte.ts`, `features.ts`, `tableOptions.ts`, `fns/`, `hooks/`.
-Headless packages have `createHeadlessTable.svelte.ts`.
+TanStack and Headless packages also have `types/`, `types.ts` and 39 locales in `locales/`.
+TanStack adds `create<Flavor>SvelteTable.svelte.ts`, `features.ts`, `tableOptions.ts`, `fns/` and `hooks/`.
+Headless uses `createHeadlessTable.svelte.ts`.
 
-Other places: `scripts/` (`version.mjs`, `publish.mjs`, `build-pages.mjs`; the first two find the libraries from the workspaces globs in
-`scripts/lib/libraries.mjs`, so a new package needs no edit, while `build-pages.mjs` keeps its own list of docs sites),
-`.github/ISSUE_TEMPLATE/` (there is no CI workflow), per docs
-site `wrangler.jsonc` and `public/_headers`. Docs API reference pages are generated from library types by
-`apps/material-tanstack-table-docs/scripts/generate-api.mjs`; do not hand edit generated output.
+Each TanStack site runs its own `scripts/generate-api.mjs` in `predev` and `prebuild`. After changing library types,
+run `npm run generate:api -w <docs-workspace>` to refresh that site's reference pages.
+
+`scripts/version.mjs` and `scripts/publish.mjs` discover libraries through `scripts/lib/libraries.mjs`.
+`scripts/build-pages.mjs` maintains its own site list. Each site has `wrangler.jsonc` and `public/_headers`.
+Issue templates live in `.github/ISSUE_TEMPLATE/`.
 
 ## Conventions
 
@@ -99,15 +102,14 @@ site `wrangler.jsonc` and `public/_headers`. Docs API reference pages are genera
 - TypeScript, fully typed with generics. No `any` in public types.
 - Formatting (oxfmt): single quotes, semicolons, 2 space indent, LF, sorted imports. Run `npm run format` rather than
   styling by hand.
-- Material, shadcn and Bootstrap flavors of the same engine should stay feature-equivalent. When you change one, check
-  its siblings (`material-tanstack` / `shadcn-tanstack` / `bootstrap-tanstack`, `material-headless` / `shadcn-headless` /
-  `bootstrap-headless`).
+- Keep Material, shadcn and Bootstrap feature-equivalent within each engine. Check the other two flavors when
+  changing a TanStack, Headless or SvGrid package.
 - Feature set differs by engine on purpose. Headless packages do not have column pinning, in-table editing, fuzzy search,
   facet counts or detail panels, because they are not Svelte Headless Table plugins. Do not add them there.
-- Theming: Material uses `--mdc-theme-*` variables; shadcn uses its tokens; Bootstrap bridges the same internal tokens to
-  Bootstrap's own `--bs-*` variables. Do not mix them.
-- Bootstrap packages use plain Bootstrap 5 markup/classes (no bits-ui, no component wrapper library). Anchored menus and
-  popovers (`floatingAnchor.ts`) are hand-rolled with `getBoundingClientRect` rather than Popper/Floating UI.
+- For TanStack and Headless, Material uses `--mdc-theme-*` variables, shadcn uses its tokens and Bootstrap bridges
+  the internal tokens to `--bs-*` variables. Keep these separate from SvGrid themes.
+- Bootstrap TanStack and Headless use plain Bootstrap 5 markup and classes without bits-ui or a component wrapper.
+  Anchored menus and popovers use `getBoundingClientRect` in `floatingAnchor.ts`. Keep them free of Popper and Floating UI.
 - Add or update a Storybook story and a test when you add or fix a feature. Keep docs pages in
   `apps/*/src/content/docs` in sync with API changes.
 - Do not bump versions or publish. `npm run version:all` and `npm run publish:all` are for the maintainer.
@@ -122,6 +124,5 @@ site `wrangler.jsonc` and `public/_headers`. Docs API reference pages are genera
 ## Pitfalls
 
 - Windows is a first class dev platform here; scripts use `node` (`.mjs`), not shell-only syntax.
-- `.npmrc` and `package-lock.json` are managed deliberately. Do not regenerate the lockfile unprompted.
-- Node version is pinned in `.node-version` (22); `engines` requires `>=22.23.4`.
+- Respect `min-release-age` in `.npmrc` when updating dependencies. Do not regenerate `package-lock.json` unprompted.
 - Do not edit `dist/`, `node_modules/`, or generated API docs.

@@ -69,8 +69,8 @@
   "dependencies": {
     "@tanstack/match-sorter-utils": "9.2.6",
     "@tanstack/svelte-table": "9.3.2",
-    "@tanstack/virtual-core": "^3.19.17",
-    "bits-ui": "^2.24.0",
+    "@tanstack/virtual-core": "^3.21.0",
+    "bits-ui": "^2.24.1",
     "clsx": "^2.1.1",
     "tailwind-merge": "^3.7.3",
     "tailwind-variants": "^4.1.0",
@@ -85,14 +85,14 @@
     "@storybook/svelte-vite": "^11.0.5",
     "@sveltejs/package": "^3.0.3",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "jsdom": "^31.3.0",
     "storybook": "^11.0.5",
     "svelte": "^5.61.0",
     "svelte-check": "^4.8.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "vite": "^8.4.1",
+    "vite": "^8.4.3",
     "vitest": "^5.1.2"
   }
 }

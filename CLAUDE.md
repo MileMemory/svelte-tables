@@ -4,11 +4,11 @@
 
 ## Claude Code notes
 
-- Project instructions live in `AGENTS.md` (imported above), so other agents share them. Edit that file, not this one,
-  for anything that is not Claude specific.
-- Use `Grep`/`Glob` and `Read` for exploration. Several packages mirror each other, so search all nine `packages/*`
-  folders before concluding something exists in only one.
-- Workspace names differ from folder names (`bootstrap-svelte-tanstack-table` lives in `packages/bootstrap-tanstack-table`).
-  Use the table in `AGENTS.md` for `-w` arguments.
-- Finish with the checklist in `AGENTS.md` (`test`, `check`, `format:check`, `lint`).
+- Keep shared project instructions in [AGENTS.md](AGENTS.md). Reserve this file for Claude Code.
+- Use `Glob` to find all three flavors of an engine. For example, `packages/*-svgrid-table/src/lib/index.ts`
+  finds the SvGrid entry points. Use `Grep` and `Read` to compare them and their matching docs in
+  `apps/*-svgrid-table-docs/src/content/docs/`.
+- Look up npm workspace names in [the workspace tables](AGENTS.md#what-this-repo-is). For example,
+  `npm run check -w bootstrap-svelte-svgrid-table-docs` checks the Bootstrap SvGrid site.
 - Review proposed changes with the user before applying them, and only commit when asked.
+- Follow the [completion checklist](AGENTS.md#before-you-finish).

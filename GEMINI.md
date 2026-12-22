@@ -4,9 +4,11 @@
 
 ## Gemini CLI notes
 
-- Project instructions live in `AGENTS.md` (imported above), so other agents share them. Edit that file, not this one,
-  for anything that is not Gemini specific.
-- Several packages mirror each other, so search all nine `packages/*` folders before concluding something exists in only
-  one. Workspace names differ from folder names; use the table in `AGENTS.md` for `-w` arguments.
+- Keep shared project instructions in [AGENTS.md](AGENTS.md). Reserve this file for Gemini CLI.
+- When gathering context, pair the library with its docs site and check the other two flavors of the same engine.
+  For example, compare `packages/*-headless-table/src/lib/` and `apps/*-headless-table-docs/src/content/docs/`.
+- Use [the workspace tables](AGENTS.md#what-this-repo-is) to select the npm target. For example,
+  `npm run test -w shadcn-svelte-headless-table` tests the library and
+  `npm run check -w shadcn-svelte-headless-table-docs` checks its site.
 - Review proposed changes with the user before applying them, and only commit when asked.
-- Finish with the checklist in `AGENTS.md` (`test`, `check`, `format:check`, `lint`).
+- Follow the [completion checklist](AGENTS.md#before-you-finish).
